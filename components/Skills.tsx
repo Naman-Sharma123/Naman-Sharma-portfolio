@@ -8,10 +8,10 @@ import { revealUp, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-16 pb-24 md:pt-20 md:pb-32 border-t border-line">
+    <section id="skills" className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
         <Reveal>
-          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-16 md:mb-24">
+          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-8 sm:mb-10 md:mb-12">
             My Toolkit
           </h2>
         </Reveal>
@@ -27,7 +27,7 @@ export default function Skills() {
             <motion.div
               key={group.title}
               variants={revealUp}
-              className="bg-ink p-6 sm:p-8 md:p-10 hover:bg-ink-soft transition-colors duration-500"
+              className="bg-ink p-5 sm:p-6 md:p-7 hover:bg-ink-soft transition-colors duration-500"
             >
               <p className="text-[12.5px] sm:text-[13px] text-muted mb-4 sm:mb-6">{group.title}</p>
               <ul className="space-y-2 sm:space-y-3">

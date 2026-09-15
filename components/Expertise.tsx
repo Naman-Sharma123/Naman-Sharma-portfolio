@@ -8,10 +8,10 @@ import { revealUp, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export default function Expertise() {
   return (
-    <section className="pt-16 pb-24 md:pt-20 md:pb-32 border-t border-line">
+    <section className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
         <Reveal>
-          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-16 md:mb-24">
+          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-8 sm:mb-10 md:mb-12">
             What I Build
           </h2>
         </Reveal>
@@ -26,7 +26,7 @@ export default function Expertise() {
             <motion.div
               key={cat.number}
               variants={revealUp}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-9 border-t border-line last:border-b items-baseline"
+              className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-6 sm:py-7 border-t border-line last:border-b items-baseline"
             >
               <span className="md:col-span-1 text-[13.5px] text-muted">
                 {cat.number}

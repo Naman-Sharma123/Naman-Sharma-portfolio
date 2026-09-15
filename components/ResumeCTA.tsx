@@ -5,9 +5,9 @@ import { site } from "@/data/site";
 
 export default function ResumeCTA() {
   return (
-    <section className="pt-16 pb-24 md:pt-20 md:pb-32 border-t border-line">
+    <section className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 border border-line rounded-3xl p-10 md:p-14">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 border border-line rounded-3xl p-8 sm:p-10 md:p-12">
           <Reveal>
             <h2 className="font-display font-medium tracking-[-0.02em] text-[7vw] sm:text-[4vw] lg:text-[2.6vw] leading-[1.1]">
               Want the full story?

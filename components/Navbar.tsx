@@ -57,7 +57,7 @@ export default function Navbar() {
         <nav className="flex h-[76px] items-center justify-between">
           <Link
             href="/"
-            className="font-display text-[17px] tracking-tight font-medium"
+            className="font-display text-[22px] sm:text-[24px] tracking-tight font-medium"
             onClick={() => setOpen(false)}
           >
             Naman Sharma

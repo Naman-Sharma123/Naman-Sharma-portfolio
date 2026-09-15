@@ -65,11 +65,11 @@ export default async function ProjectPage({
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="pt-[140px] pb-28">
+    <article className="pt-[105px] sm:pt-[115px] pb-16 sm:pb-20">
       <Container>
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-[13.5px] text-paper/55 hover:text-paper transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-[13.5px] text-paper/55 hover:text-paper transition-colors mb-6 sm:mb-8"
         >
           <ArrowLeft size={14} />
           All Work
@@ -85,11 +85,11 @@ export default async function ProjectPage({
           {project.category}
         </p>
 
-        <div className="mt-14">
+        <div className="mt-8 sm:mt-10">
           <ScreenshotPlaceholder ratio="aspect-[16/9]" />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-14 pb-14 border-b border-line">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8 sm:mt-10 pb-8 sm:pb-10 border-b border-line">
           <div>
             <p className="text-[12.5px] text-muted mb-1">Role</p>
             <p className="text-[14.5px]">{project.role}</p>

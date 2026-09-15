@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -24,7 +25,7 @@ export default function AboutPage() {
   const featuredProjects = projects.slice(0, 2);
 
   return (
-    <div className="pt-[88px] sm:pt-[96px] md:pt-[108px] pb-20 sm:pb-28 md:pb-40">
+    <div className="pt-[88px] sm:pt-[96px] md:pt-[108px] pb-16 sm:pb-20 md:pb-24">
       <Container>
         <AboutMobileNav sections={aboutSections} />
       </Container>
@@ -35,7 +36,7 @@ export default function AboutPage() {
             <AboutSectionNav sections={aboutSections} />
           </div>
 
-          <div className="lg:col-span-9 space-y-20 sm:space-y-24 md:space-y-28 lg:space-y-36">
+          <div className="lg:col-span-9 space-y-12 sm:space-y-14 md:space-y-16 lg:space-y-20">
             {/* Hero */}
             <header>
               <Reveal>
@@ -50,17 +51,36 @@ export default function AboutPage() {
 
             {/* Story */}
             <section id="story" className="scroll-mt-[120px] sm:scroll-mt-32">
-              <Reveal>
-                <h2 className="font-display text-[1.65rem] sm:text-[2rem] md:text-[2.4rem] tracking-tight mb-6 sm:mb-8 leading-[1.1]">
-                  {aboutIntro.headline}
-                </h2>
-              </Reveal>
-              <div className="space-y-5 sm:space-y-6 max-w-[68ch]">
-                {aboutIntro.paragraphs.map((p, i) => (
-                  <Reveal key={i} delay={i * 0.06}>
-                    <p className="text-[15px] sm:text-[16px] leading-relaxed text-paper/65">{p}</p>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div className="md:col-span-5 lg:col-span-4">
+                  <Reveal>
+                    <div className="relative aspect-[3/4] max-w-[280px] sm:max-w-[320px] rounded-2xl overflow-hidden border border-line bg-ink-soft shadow-xl">
+                      <Image
+                        src="/naman.jpg"
+                        alt="Naman Sharma"
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 768px) 100vw, 320px"
+                        priority
+                      />
+                    </div>
                   </Reveal>
-                ))}
+                </div>
+
+                <div className="md:col-span-7 lg:col-span-8">
+                  <Reveal>
+                    <h2 className="font-display text-[1.65rem] sm:text-[2rem] md:text-[2.4rem] tracking-tight mb-4 sm:mb-6 leading-[1.1]">
+                      {aboutIntro.headline}
+                    </h2>
+                  </Reveal>
+                  <div className="space-y-4 sm:space-y-5">
+                    {aboutIntro.paragraphs.map((p, i) => (
+                      <Reveal key={i} delay={i * 0.06}>
+                        <p className="text-[15px] sm:text-[16px] leading-relaxed text-paper/65">{p}</p>
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
               </div>
             </section>
 

@@ -11,9 +11,9 @@ import { revealUp, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export default function GitHubSection() {
   return (
-    <section className="pt-16 pb-24 md:pt-20 md:pb-32 border-t border-line">
+    <section className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10 md:mb-12">
           <Reveal>
             <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02]">
               Building in Public
@@ -50,7 +50,7 @@ export default function GitHubSection() {
               href={repo.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex flex-col justify-between border border-line rounded-2xl p-7 hover:border-blue/50 transition-colors duration-500 min-h-[190px]"
+              className="group flex flex-col justify-between border border-line rounded-2xl p-5 sm:p-6 hover:border-blue/50 transition-colors duration-500 min-h-[160px]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">

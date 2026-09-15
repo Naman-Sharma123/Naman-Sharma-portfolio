@@ -16,7 +16,7 @@ export default function ProjectCard({
   reverse?: boolean;
 }) {
   return (
-    <article className="border-t border-line py-10 sm:py-14 md:py-20 last:border-b">
+    <article className="border-t border-line py-7 sm:py-9 md:py-12 last:border-b">
       <div
         className={cn(
           "grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-10 items-center",

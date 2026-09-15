@@ -47,7 +47,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100dvh] overflow-hidden bg-[#1d1d1d] text-[#f5f3ef] flex flex-col">
 
-      <Container className="relative flex flex-1 flex-col pt-[76px] sm:pt-[85px] pb-6 sm:pb-8">
+      <Container className="relative flex flex-1 flex-col pt-[96px] sm:pt-[105px] md:pt-[115px] pb-4 sm:pb-6">
 
         {/* Heading */}
         <motion.h1
@@ -79,7 +79,8 @@ export default function Hero() {
           ))}
         </motion.h1>
 
-        <div className="flex-1 min-h-[2rem] sm:min-h-[3rem]" />
+        {/* Controlled spacer to keep hero elements cohesive */}
+        <div className="flex-1 min-h-[1.5rem] max-h-[70px] sm:max-h-[90px]" />
 
         {/* Lower hero content */}
         <motion.div
@@ -87,9 +88,9 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           transition={{ delay: 0.8, duration: 0.8 }}
-          className="relative z-10 mt-8 sm:mt-10 md:mt-0"
+          className="relative z-10 mt-4 sm:mt-6 md:mt-0"
         >
-          <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-10 md:gap-8 lg:gap-12">
+          <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-6 sm:gap-8 md:gap-10">
 
             {/* Quotes */}
             <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 lg:gap-14 xl:gap-20 md:max-w-[55%] lg:max-w-[850px]">
@@ -202,7 +203,7 @@ export default function Hero() {
       </Container>
 
       {/* Bottom bar */}
-      <Container className="relative z-10 pb-4 sm:pb-6">
+      <Container className="relative z-10 pb-4 sm:pb-5">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -210,7 +211,10 @@ export default function Hero() {
           className="
             border-t
             border-white/15
-            py-4
+            pt-4.5
+            pb-2
+            sm:pt-5
+            sm:pb-3
             flex
             flex-col
             xs:flex-row

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="pt-[140px] pb-28">
+    <div className="pt-[105px] sm:pt-[115px] pb-16 sm:pb-20">
       <Container>
         <h1 className="font-display font-medium tracking-[-0.02em] text-[11vw] sm:text-[7vw] lg:text-[4vw] leading-[1.02] mb-4">
           Selected Work
@@ -23,7 +23,7 @@ export default function WorkPage() {
         </p>
       </Container>
 
-      <Container className="mt-16">
+      <Container className="mt-10 sm:mt-12">
         {projects.map((project, i) => (
           <ProjectCard key={project.slug} project={project} reverse={i % 2 === 1} />
         ))}

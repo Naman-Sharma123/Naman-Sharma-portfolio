@@ -4,15 +4,15 @@ import { experience, experienceHighlights } from "@/data/experience";
 
 export default function Experience() {
   return (
-    <section id="experience" className="pt-16 pb-24 md:pt-20 md:pb-32 border-t border-line">
+    <section id="experience" className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
         <Reveal>
-          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-16 md:mb-20">
+          <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-8 sm:mb-10 md:mb-12">
             Experience
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 md:gap-10 mb-16 sm:mb-20 md:mb-24 pb-12 sm:pb-16 md:pb-20 border-b border-line">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 md:gap-10 mb-10 sm:mb-12 md:mb-14 pb-8 sm:pb-10 md:pb-12 border-b border-line">
           {experienceHighlights.map((h, i) => (
             <Reveal key={h.label} delay={i * 0.06}>
               <p className="font-display text-[8vw] xs:text-[7vw] sm:text-[4vw] md:text-[3.5vw] lg:text-[2.6vw] leading-none">
@@ -23,7 +23,7 @@ export default function Experience() {
           ))}
         </div>
 
-        <div className="space-y-16 md:space-y-20">
+        <div className="space-y-10 md:space-y-12">
           {experience.map((job, i) => (
             <Reveal key={job.company} delay={i * 0.05}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">

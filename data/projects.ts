@@ -36,7 +36,7 @@ export const projects: Project[] = [
       "A celebrity-backed full-stack e-commerce platform built to support a high-traffic product launch and a modern online shopping experience.",
     role: "Sole Developer",
     technologies: ["Next.js", "React", "Node.js", "PostgreSQL"],
-    result: "10,000+ user registrations within 24 hours",
+    result: "1000+ user registrations within 24 hours",
   
     image: "/projects/him.png",
   
@@ -63,7 +63,7 @@ export const projects: Project[] = [
         "I built the storefront and checkout on Next.js and React for a fast, responsive frontend, with a Node.js API layer and PostgreSQL handling registrations, product data, and orders. Working solo meant making deliberate, pragmatic decisions at every layer rather than deferring them to a larger team, and staying closely involved through deployment to respond quickly once the platform was live.",
       ],
       result: [
-        "The platform supported 10,000+ user registrations within 24 hours of launch, with the sole developer on the project responsible for the application holding up through that surge.",
+        "The platform supported 1000+ user registrations within 24 hours of launch, with the sole developer on the project responsible for the application holding up through that surge.",
       ],
     },
   },
