@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -75,16 +76,31 @@ export default async function ProjectPage({
           All Work
         </Link>
 
-        <p className="text-[13.5px] text-blue mb-3">
-          Project {project.number}
-        </p>
+        <p className="text-[13.5px] text-blue mb-3">Project {project.number}</p>
         <h1 className="font-display font-medium tracking-[-0.02em] text-[13vw] sm:text-[8vw] lg:text-[5.5vw] leading-[0.98]">
           {project.name}
         </h1>
-        <p className="mt-5 text-[16px] md:text-[18px] text-paper/60 max-w-[44ch]">
-          {project.category}
-        </p>
+        <div className="mt-5 flex items-center justify-between gap-8">
+          <p className="text-[16px] md:text-[18px] text-paper/60">
+            {project.category}
+          </p>
 
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              className="group inline-flex items-center gap-2 shrink-0 text-[15px] text-paper/70 hover:text-blue transition-colors duration-300"
+            >
+              Visit Live Project
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </a>
+          )}
+        </div>
         <div className="mt-8 sm:mt-10">
           <ScreenshotPlaceholder ratio="aspect-[16/9]" />
         </div>

@@ -16,9 +16,9 @@ export const whatIBuild: ToolkitCategory[] = [
     items: [
       "Node.js",
       "REST APIs",
-      "API Integration",
-      "Authentication",
-      "Server-Side Logic",
+      "GraphQL",
+      "JWT Authentication",
+      "Cron Jobs & Scheduled Tasks",
     ],
   },
   {
@@ -26,19 +26,29 @@ export const whatIBuild: ToolkitCategory[] = [
     title: "Data & Content",
     items: [
       "PostgreSQL",
+      "MongoDB",
       "SQL",
       "Sanity CMS",
-      "Database-Driven Applications",
+      "Payload CMS",
     ],
   },
   {
     number: "04",
-    title: "AI & Modern Web",
+    title: "Motion & Interaction",
     items: [
-      "AI Integrations",
-      "LLM-Powered Features",
-      "RAG Pipelines",
-      "AI-Driven Tooling",
+      "Framer Motion",
+      "GSAP",
+      "Scroll-Driven Animation",
+      "Interactive UI",
+    ],
+  },
+  {
+    number: "05",
+    title: "Design Implementation",
+    items: [
+      "Figma",
+      "Wireframe-to-Code",
+      "Responsive UI Implementation",
     ],
   },
 ];
@@ -46,27 +56,27 @@ export const whatIBuild: ToolkitCategory[] = [
 export const toolkitGroups = [
   {
     title: "Frontend",
-    tools: ["React.js", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    tools: ["React.js", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS"],
   },
   {
     title: "Backend",
-    tools: ["Node.js", "REST APIs"],
+    tools: ["Node.js", "REST APIs", "GraphQL", "JWT", "Cron Jobs"],
   },
   {
     title: "Database",
-    tools: ["PostgreSQL", "SQL"],
+    tools: ["PostgreSQL", "MongoDB", "SQL"],
   },
   {
     title: "CMS",
-    tools: ["Sanity"],
+    tools: ["Sanity CMS", "Payload CMS"],
+  },
+  {
+    title: "Motion",
+    tools: ["Framer Motion", "GSAP"],
   },
   {
     title: "Tools",
-    tools: ["Git", "GitHub", "Vercel"],
-  },
-  {
-    title: "AI",
-    tools: ["LLM Integrations", "RAG", "AI-Powered Applications"],
+    tools: ["Git", "GitHub"],
   },
 ];
 

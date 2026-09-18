@@ -5,7 +5,7 @@ export const site = {
   email: "namansh7022@gmail.com",
   github: "https://github.com/Naman-Sharma123",
   linkedin: "https://www.linkedin.com/in/naman-sharma-09a32924/",
-  resumeHref: "/Naman_Sharma_Resume.pdf",
+  resumeHref: "/Naman-Sharma-Resume.pdf",
   location: "Gurugram, India",
 };
 

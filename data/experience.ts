@@ -16,10 +16,10 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Working across frontend and backend development for production web applications, contributing to client-facing applications, CRM modules, dynamic websites, APIs, database operations, CMS integrations, and ongoing production maintenance.",
     bullets: [
-      "Delivered full-stack features across 6+ client projects, engaging directly with clients to translate business needs into technical specifications — including a dynamic questionnaire engine with 50 questions and real-time conditional branching logic.",
-      "Designed and shipped a custom scroll-motion interactive experience for a client site, triggered on questionnaire completion, to improve engagement and visual polish.",
-      "Migrated a static SEO lead-capture form into a dedicated CRM module, and rebuilt a static offers section into a dynamic, backend-driven system integrated with the CRM — enabling offer updates without a code deployment.",
-      "Maintain and optimize responsive frontend and backend features across 6+ live production client sites using React.js, Next.js, and PostgreSQL; debug production issues, resolve API and integration failures, and manage Git/GitHub workflows.",
+      "Delivered full-stack features across 6+ client projects, engaging directly with clients to translate business needs into technical specifications.",
+      "Built multiple dynamic pages connected to Sanity CMS, and worked with a senior developer on a cron-scheduled scraping system that has run 1,000+ times to maintain a live dataset of 12,000+ properties.",
+      "Migrated a static SEO lead-capture form into a dedicated CRM module, and rebuilt a static offers section into a dynamic, backend-driven system integrated with the CRM enabling offer updates without a code deployment.",
+      "Maintain and optimize responsive frontend and backend features across 6+ live production client sites using React.js, Next.js, TypeScript, and PostgreSQL; debug production issues, resolve API and integration failures, and manage Git/GitHub workflows.",
     ],
   },
   {

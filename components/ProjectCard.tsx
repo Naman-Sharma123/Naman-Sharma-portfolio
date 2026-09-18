@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
@@ -20,7 +21,7 @@ export default function ProjectCard({
       <div
         className={cn(
           "grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-10 items-center",
-          reverse && "md:[direction:rtl]"
+          reverse && "md:[direction:rtl]",
         )}
       >
         <div className={cn("md:col-span-7", reverse && "[direction:ltr]")}>
@@ -29,7 +30,7 @@ export default function ProjectCard({
               href={project.isPlaceholder ? "#" : `/work/${project.slug}`}
               className={cn(
                 "group block",
-                project.isPlaceholder && "pointer-events-none"
+                project.isPlaceholder && "pointer-events-none",
               )}
               aria-disabled={project.isPlaceholder}
             >
@@ -41,10 +42,27 @@ export default function ProjectCard({
                   }}
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <ScreenshotPlaceholder
-                    label={project.isPlaceholder ? "COMING SOON" : "PROJECT SCREENSHOT"}
-                    ratio="aspect-[16/10]"
-                  />
+                  {project.image ? (
+                    <div className="flex justify-center">
+                      <Image
+                        src={project.image}
+                        alt={`${project.name} project screenshot`}
+                        width={1200}
+                        height={750}
+                        sizes="(max-width: 768px) 100vw, 58vw"
+                        className="w-full h-auto rounded-[20px] object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <ScreenshotPlaceholder
+                      label={
+                        project.isPlaceholder
+                          ? "COMING SOON"
+                          : "PROJECT SCREENSHOT"
+                      }
+                      ratio="aspect-[16/9]"
+                    />
+                  )}
                 </motion.div>
               </motion.div>
             </Link>
@@ -53,7 +71,9 @@ export default function ProjectCard({
 
         <div className={cn("md:col-span-5", reverse && "[direction:ltr]")}>
           <Reveal delay={0.1}>
-            <span className="text-[13px] sm:text-[13.5px] text-muted">{project.number}</span>
+            <span className="text-[13px] sm:text-[13.5px] text-muted">
+              {project.number}
+            </span>
             <h3 className="font-display font-medium tracking-tight text-[9vw] xs:text-[8vw] sm:text-[5vw] md:text-[4vw] lg:text-[2.6vw] leading-[1.05] mt-2 sm:mt-3">
               {project.name}
             </h3>

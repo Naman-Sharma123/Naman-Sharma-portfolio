@@ -9,10 +9,10 @@ export type Repo = {
 // Kept to repos with a real description — nothing here is invented.
 export const repos: Repo[] = [
   {
-    name: "weatherly",
+    name: "Alogithm Visualizer",
     description:
-      "A responsive weather app with city search, 5-day forecast, favorites, location detection, map view, weather alerts, and temperature conversion.",
-    href: "https://github.com/Naman-Sharma123/weatherly",
+      "Interactive algorithm visualization tool for understanding sorting and pathfinding algorithms through step-by-step animations.",
+    href: "https://github.com/Naman-Sharma123/Algorithm_Visualizer",
     language: "JavaScript",
   },
   {
