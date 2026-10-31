@@ -61,7 +61,6 @@ export default function AboutPage() {
                         fill
                         className="object-cover object-top"
                         sizes="(max-width: 768px) 100vw, 320px"
-                        priority
                       />
                     </div>
                   </Reveal>
@@ -99,7 +98,7 @@ export default function AboutPage() {
                   <Reveal key={entry.degree} delay={i * 0.05}>
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-8">
                       <div className="md:col-span-4">
-                        <p className="text-muted text-[13px] sm:text-[13.5px]">{entry.period}</p>
+                        <p className="font-mono text-muted text-xs">{entry.period}</p>
                         {entry.location && (
                           <p className="text-muted text-[12.5px] sm:text-[13px] mt-1">{entry.location}</p>
                         )}
@@ -108,7 +107,7 @@ export default function AboutPage() {
                         <h3 className="font-display text-[1.3rem] sm:text-[1.5rem] tracking-tight leading-tight">
                           {entry.degree}
                         </h3>
-                        <p className="text-blue text-[14px] sm:text-[14.5px] mt-1">{entry.institution}</p>
+                        <p className="text-gold text-[14px] sm:text-[14.5px] mt-1">{entry.institution}</p>
                         {entry.details && (
                           <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-paper/60 mt-3 sm:mt-4 max-w-[58ch]">
                             {entry.details}
@@ -128,26 +127,22 @@ export default function AboutPage() {
             >
               <Reveal>
                 <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] xs:text-[8vw] sm:text-[5vw] md:text-[4vw] lg:text-[2.8vw] leading-[1.05] mb-10 sm:mb-14 md:mb-16">
-                  Qualifications
+                  Certifications
                 </h2>
               </Reveal>
               <div className="grid grid-cols-1 xs:grid-cols-2 gap-5 sm:gap-8 md:gap-10">
                 {qualifications.map((q, i) => (
                   <Reveal key={q.exam} delay={i * 0.06}>
                     <div className="rounded-xl sm:rounded-2xl border border-line p-5 sm:p-6 md:p-8 h-full">
-                      <p className="text-muted text-[12.5px] sm:text-[13px]">{q.year}</p>
                       <h3 className="font-display text-[1.25rem] sm:text-[1.4rem] tracking-tight mt-2">
                         {q.exam}
                       </h3>
-                      <p className="text-blue text-[13.5px] sm:text-[14px] mt-1">{q.board}</p>
+                      <p className="text-gold text-[13.5px] sm:text-[14px] mt-1">{q.board}</p>
                       {q.school && (
                         <p className="text-[13.5px] sm:text-[14px] text-paper/55 mt-2 sm:mt-3 leading-snug">
                           {q.school}
                         </p>
                       )}
-                      <p className="font-display text-[2rem] sm:text-[2.4rem] leading-none mt-5 sm:mt-6">
-                        {q.score}
-                      </p>
                     </div>
                   </Reveal>
                 ))}
@@ -172,7 +167,7 @@ export default function AboutPage() {
                         <h3 className="font-display text-[1.35rem] sm:text-[1.5rem] tracking-tight">
                           {job.company}
                         </h3>
-                        <p className="text-blue text-[14px] sm:text-[14.5px] mt-1">{job.role}</p>
+                        <p className="text-gold text-[14px] sm:text-[14.5px] mt-1">{job.role}</p>
                         <p className="text-muted text-[13px] sm:text-[13.5px] mt-2 sm:mt-3">
                           {job.period}
                           {job.location ? ` · ${job.location}` : ""}
@@ -188,7 +183,7 @@ export default function AboutPage() {
                               key={idx}
                               className="flex gap-3 sm:gap-4 text-[14px] sm:text-[14.5px] leading-relaxed text-paper/60"
                             >
-                              <span className="text-blue mt-1.5 h-1 w-1 rounded-full bg-blue shrink-0" />
+                              <span className="text-gold mt-1.5 h-1 w-1 rounded-full bg-gold shrink-0" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -214,7 +209,7 @@ export default function AboutPage() {
                 <Reveal delay={0.08}>
                   <Link
                     href="/work"
-                    className="group inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] text-paper/70 hover:text-blue transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] text-paper/70 hover:text-gold transition-colors"
                   >
                     View all projects
                     <ArrowUpRight
@@ -243,14 +238,13 @@ export default function AboutPage() {
                   Want to know more? Download my resume or get in touch.
                 </p>
                 <div className="flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4">
-                  <a
-                    href="/resume.pdf"
-                    download
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line-strong px-5 py-2.5 text-[13px] sm:text-[13.5px] hover:border-blue hover:text-blue transition-colors"
+                  <Link
+                    href="/resume"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line-strong px-5 py-2.5 text-[13px] sm:text-[13.5px] hover:border-gold hover:text-gold transition-colors"
                   >
                     Resume
                     <ArrowUpRight size={14} />
-                  </a>
+                  </Link>
                   <Link
                     href="/#contact"
                     className="inline-flex items-center justify-center gap-1.5 rounded-full bg-paper text-ink px-5 py-2.5 text-[13px] sm:text-[13.5px] font-medium"
@@ -267,3 +261,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

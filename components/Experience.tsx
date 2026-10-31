@@ -7,6 +7,7 @@ export default function Experience() {
     <section id="experience" className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
         <Reveal>
+          <p className="section-label mb-3">03 / Experience</p>
           <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-8 sm:mb-10 md:mb-12">
             Experience
           </h2>
@@ -18,7 +19,7 @@ export default function Experience() {
               <p className="font-display text-[8vw] xs:text-[7vw] sm:text-[4vw] md:text-[3.5vw] lg:text-[2.6vw] leading-none">
                 {h.value}
               </p>
-              <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] text-muted leading-snug">{h.label}</p>
+              <p className="font-mono mt-2 sm:mt-3 text-[11px] sm:text-xs text-muted leading-snug">{h.label}</p>
             </Reveal>
           ))}
         </div>
@@ -31,8 +32,8 @@ export default function Experience() {
                   <h3 className="font-display text-[1.6rem] tracking-tight">
                     {job.company}
                   </h3>
-                  <p className="text-blue text-[14.5px] mt-1">{job.role}</p>
-                  <p className="text-muted text-[13.5px] mt-3">
+                  <p className="text-gold text-[14.5px] mt-1">{job.role}</p>
+                  <p className="font-mono text-muted text-xs mt-3">
                     {job.period}
                     {job.location ? ` · ${job.location}` : ""}
                   </p>
@@ -48,7 +49,7 @@ export default function Experience() {
                         key={idx}
                         className="flex gap-4 text-[14.5px] leading-relaxed text-paper/60 max-w-[68ch]"
                       >
-                        <span className="text-blue mt-1.5 h-1 w-1 rounded-full bg-blue shrink-0" />
+                        <span className="text-gold mt-1.5 h-1 w-1 rounded-full bg-gold shrink-0" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -62,3 +63,4 @@ export default function Experience() {
     </section>
   );
 }
+

@@ -7,17 +7,8 @@ import { useEffect, useState } from "react";
 import Container from "./Container";
 import { staggerContainer, revealUp, fadeIn } from "@/lib/motion";
 
-const lines = [
-  "Software",
-  "Developer building",
-  "full-stack, AI-integrated",
-  "web applications.",
-];
-
-const quotes = [
-  "I believe great code isn't just written. It's crafted.",
-  "Through logic, systems thinking, and AI, I turn ideas into products that scale.",
-];
+import Link from "next/link";
+import { site } from "@/data/site";
 
 export default function Hero() {
   const [time, setTime] = useState("");
@@ -45,7 +36,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-[100dvh] overflow-hidden bg-[#1d1d1d] text-[#f5f3ef] flex flex-col">
+    <section className="relative min-h-[100dvh] overflow-hidden bg-ink text-paper flex flex-col">
 
       <Container className="relative flex flex-1 flex-col pt-[96px] sm:pt-[105px] md:pt-[115px] pb-4 sm:pb-6">
 
@@ -67,7 +58,7 @@ export default function Hero() {
             max-w-[1050px]
           "
         >
-          {lines.map((line, i) => (
+          {["Naman Sharma.", "Full Stack Developer."].map((line, i) => (
             <span
               key={i}
               className="block overflow-hidden pb-[0.08em] -mb-[0.08em]"
@@ -90,37 +81,14 @@ export default function Hero() {
           transition={{ delay: 0.8, duration: 0.8 }}
           className="relative z-10 mt-4 sm:mt-6 md:mt-0"
         >
-          <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-6 sm:gap-8 md:gap-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 sm:gap-8 md:gap-10">
 
             {/* Quotes */}
-            <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 lg:gap-14 xl:gap-20 md:max-w-[55%] lg:max-w-[850px]">
-              {quotes.map((quote, i) => (
-                <motion.p
-                  key={i}
-                  whileHover={{ x: 5 }}
-                  transition={{ duration: 0.25 }}
-                  className="
-                    flex
-                    gap-3
-                    max-w-full
-                    sm:max-w-[280px]
-                    lg:max-w-[320px]
-                    text-[12px]
-                    sm:text-[13px]
-                    text-white/65
-                    leading-[1.45]
-                    cursor-default
-                  "
-                >
-                  <span className="text-[#8b7cff] font-medium shrink-0">[</span>
-                  <span>{quote}</span>
-                </motion.p>
-              ))}
-            </div>
+            <p className="max-w-[58ch] text-base leading-relaxed text-paper/70">{site.tagline}</p>
 
             {/* Let's Talk */}
             <motion.a
-              href="#contact"
+              href="#work"
               data-cursor-hover
               initial={{ opacity: 0, scale: 0.75 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -174,10 +142,10 @@ export default function Hero() {
                   absolute
                   inset-[7px]
                   rounded-full
-                  bg-[#aaa6d6]
+                  bg-gold
                   transition-all
                   duration-500
-                  group-hover:bg-[#bbb6ed]
+                  group-hover:bg-gold-soft
                   group-hover:scale-[0.94]
                 "
               />
@@ -194,12 +162,13 @@ export default function Hero() {
                   text-[#171717]
                 "
               >
-                Let&apos;s Talk
+                View Projects
                 <ArrowUpRight size={15} />
               </span>
             </motion.a>
           </div>
         </motion.div>
+        <div className="mt-6 flex gap-5 text-sm"><Link className="hover:text-gold" href="/resume">Resume</Link><a className="hover:text-gold" href="#contact">Contact</a></div>
       </Container>
 
       {/* Bottom bar */}
@@ -241,9 +210,7 @@ export default function Hero() {
             </div>
 
             <span className="font-medium text-white/80 leading-tight text-[10px] sm:text-[11px]">
-              BUILDING THROUGH
-              <br />
-              LOGIC &amp; SYSTEMS.
+              FULL STACK DEVELOPER
             </span>
           </div>
 
@@ -275,3 +242,4 @@ export default function Hero() {
     </section>
   );
 }
+

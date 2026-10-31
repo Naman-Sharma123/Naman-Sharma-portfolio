@@ -1,44 +1,6 @@
-export type ExperienceEntry = {
-  company: string;
-  role: string;
-  period: string;
-  location?: string;
-  summary: string;
-  bullets: string[];
-};
-
+export type ExperienceEntry = { company: string; role: string; period: string; location?: string; summary: string; bullets: string[] };
 export const experience: ExperienceEntry[] = [
-  {
-    company: "Acolyte Living",
-    role: "Full-Stack Developer Intern",
-    period: "May 2026 — Present",
-    location: "Gurugram",
-    summary:
-      "Working across frontend and backend development for production web applications, contributing to client-facing applications, CRM modules, dynamic websites, APIs, database operations, CMS integrations, and ongoing production maintenance.",
-    bullets: [
-      "Delivered full-stack features across 6+ client projects, engaging directly with clients to translate business needs into technical specifications.",
-      "Built multiple dynamic pages connected to Sanity CMS, and worked with a senior developer on a cron-scheduled scraping system that has run 1,000+ times to maintain a live dataset of 12,000+ properties.",
-      "Migrated a static SEO lead-capture form into a dedicated CRM module, and rebuilt a static offers section into a dynamic, backend-driven system integrated with the CRM enabling offer updates without a code deployment.",
-      "Maintain and optimize responsive frontend and backend features across 6+ live production client sites using React.js, Next.js, TypeScript, and PostgreSQL; debug production issues, resolve API and integration failures, and manage Git/GitHub workflows.",
-    ],
-  },
-  {
-    company: "NeuroNexus Innovations",
-    role: "Web Development Intern",
-    period: "Apr 2025 — May 2025",
-    summary:
-      "Built and optimized a responsive analytics dashboard using React.js and REST APIs within an Agile sprint workflow.",
-    bullets: [
-      "Built and optimized a responsive dashboard using React.js and REST APIs, reducing page load time by 30% and improving data visualization efficiency for 50+ users.",
-      "Integrated RESTful APIs and managed component state to ensure seamless data flow across the dashboard.",
-      "Delivered features on schedule within an Agile sprint workflow.",
-    ],
-  },
+ { company: "Acolyte Living", role: "Full Stack Developer Intern", period: "May 2026 - Present", summary: "Building and maintaining client web applications and internal tools.", bullets: ["Developed, deployed and maintained full-stack web applications across 8+ client projects using React.js, Next.js, Node.js and PostgreSQL.", "Developed an interactive AMP for Email system capable of sending 20,000 emails per minute; campaign management dashboard is in progress.", "Engineered a 50+ question conditional questionnaire that drove 1,000+ launch registrations at a 50% completion rate; integrated CRM lead capture that recorded 1,200+ leads.", "Designed reusable Sanity CMS schemas for property and review pages, reducing content management workload by 67%.", "Integrated Sanity CMS, improved technical SEO and frontend performance, debugged REST APIs, and wrote unit and API tests with Jest and Postman."] },
+ { company: "NeuroNexus Innovations", role: "Web Development Intern", period: "Apr 2025 - May 2025", summary: "Built a responsive React dashboard using REST APIs in an Agile sprint workflow.", bullets: ["Cut dashboard page load time by 30% for 50+ users through responsive UI and optimized component state management.", "Delivered assigned features on schedule within the sprint workflow."] },
 ];
-
-export const experienceHighlights = [
-  { value: "6+", label: "Client Projects" },
-  { value: "6+", label: "Live Production Sites" },
-  { value: "30%", label: "Faster Dashboard Load Time" },
-  { value: "1", label: "Solo-Built Platform, HIM" },
-];
+export const experienceHighlights = [{ value: "8+", label: "Client projects" }, { value: "1,000+", label: "Launch registrations" }, { value: "20,000", label: "Emails per minute" }, { value: "67%", label: "Less CMS workload" }];

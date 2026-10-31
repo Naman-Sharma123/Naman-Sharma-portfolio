@@ -17,9 +17,7 @@ export default function WorkPage() {
           Selected Work
         </h1>
         <p className="max-w-[52ch] text-[16px] text-paper/55 leading-relaxed">
-          A selection of products and applications I&apos;ve built and
-          contributed to, from a solo-built e-commerce launch to ongoing
-          production platform work.
+          Two projects: HIM, a full stack e-commerce website, and Skye Careers.
         </p>
       </Container>
 
@@ -31,3 +29,4 @@ export default function WorkPage() {
     </div>
   );
 }
+

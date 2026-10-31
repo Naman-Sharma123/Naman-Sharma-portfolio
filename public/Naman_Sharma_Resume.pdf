@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2223 >>
+stream
+BT
+/F2 22 Tf 1 0 0 1 48 752 Tm (Naman Sharma) Tj
+/F1 10 Tf 1 0 0 1 48 722 Tm (FULL STACK DEVELOPER) Tj
+/F1 9 Tf 1 0 0 1 48 708 Tm (namansh7022@gmail.com  |  github.com/Naman-Sharma123  |  linkedin.com/in/naman-sharma-09a32924b) Tj
+/F2 13 Tf 1 0 0 1 48 687 Tm (SUMMARY) Tj
+/F1 10 Tf 1 0 0 1 48 665 Tm (I build production web applications with React, Next.js, Node.js and PostgreSQL.) Tj
+/F1 10 Tf 1 0 0 1 48 651 Tm (At Acolyte Living, I work directly with clients and have contributed across 8+ projects.) Tj
+/F1 10 Tf 1 0 0 1 48 637 Tm (My work includes a launch site with 1,000+ registrations on day one and an AMP for Email) Tj
+/F1 10 Tf 1 0 0 1 48 623 Tm (system capable of 20,000 emails per minute. I graduated in Computer Science in 2026 and) Tj
+/F1 10 Tf 1 0 0 1 48 609 Tm (am looking for a full-time Software Developer or Full Stack role.) Tj
+/F2 13 Tf 1 0 0 1 48 588 Tm (EXPERIENCE) Tj
+/F2 11 Tf 1 0 0 1 48 566 Tm (Full Stack Developer Intern | Acolyte Living | May 2026 - Present) Tj
+/F1 9 Tf 1 0 0 1 48 548 Tm (- Developed, deployed and maintained applications across 8+ client projects with React.js,) Tj
+/F1 9 Tf 1 0 0 1 48 534 Tm (  Next.js, Node.js and PostgreSQL, delivering responsive interfaces and API features.) Tj
+/F1 9 Tf 1 0 0 1 48 520 Tm (- Developed interactive AMP for Email with a pipeline capable of 20,000 emails per minute;) Tj
+/F1 9 Tf 1 0 0 1 48 506 Tm (  a campaign management dashboard is in progress.) Tj
+/F1 9 Tf 1 0 0 1 48 492 Tm (- Built a 50+ question conditional questionnaire: 1,000+ launch registrations and 50%) Tj
+/F1 9 Tf 1 0 0 1 48 478 Tm (  completion. CRM lead capture recorded 1,200+ leads.) Tj
+/F1 9 Tf 1 0 0 1 48 464 Tm (- Designed reusable Sanity CMS schemas, reducing content management workload by 67%.) Tj
+/F1 9 Tf 1 0 0 1 48 450 Tm (- Improved SEO and frontend performance, debugged REST APIs, and wrote Jest and Postman tests.) Tj
+/F2 11 Tf 1 0 0 1 48 436 Tm (Web Development Intern | NeuroNexus Innovations | Apr 2025 - May 2025) Tj
+/F1 9 Tf 1 0 0 1 48 418 Tm (- Cut dashboard load time by 30% for 50+ users with a responsive React dashboard and) Tj
+/F1 9 Tf 1 0 0 1 48 404 Tm (  optimized component state; delivered features on schedule in an Agile workflow.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1652 >>
+stream
+BT
+/F2 18 Tf 1 0 0 1 48 752 Tm (Naman Sharma | Resume) Tj
+/F2 13 Tf 1 0 0 1 48 715 Tm (PROJECTS) Tj
+/F2 11 Tf 1 0 0 1 48 693 Tm (HIM | Full Stack E-Commerce Platform) Tj
+/F1 9 Tf 1 0 0 1 48 675 Tm (Sole developer for an influencer-led clothing brand: built product catalogue, checkout) Tj
+/F1 9 Tf 1 0 0 1 48 661 Tm (with Razorpay payment integration and order management. Result: 1,000+ registrations) Tj
+/F1 9 Tf 1 0 0 1 48 647 Tm (within 24 hours. Stack: Next.js, React, Node.js, MySQL, TypeScript, Tailwind CSS,) Tj
+/F1 9 Tf 1 0 0 1 48 633 Tm (Framer Motion, Context API and Razorpay.) Tj
+/F2 11 Tf 1 0 0 1 48 619 Tm (Skye Careers | Careers Platform) Tj
+/F1 9 Tf 1 0 0 1 48 601 Tm (Careers platform for Skye.) Tj
+/F2 13 Tf 1 0 0 1 48 580 Tm (TECHNICAL SKILLS) Tj
+/F1 9 Tf 1 0 0 1 48 558 Tm (Languages: JavaScript \(ES6+\), TypeScript, Java, Python, SQL, HTML5, CSS3) Tj
+/F1 9 Tf 1 0 0 1 48 544 Tm (Frontend: React.js, Next.js, Tailwind CSS, Shadcn/UI, Framer Motion, Context API) Tj
+/F1 9 Tf 1 0 0 1 48 530 Tm (Backend & APIs: Node.js, Express.js, REST APIs, JWT, Socket.io) Tj
+/F1 9 Tf 1 0 0 1 48 516 Tm (Databases: PostgreSQL, MySQL, MongoDB, SQLite) Tj
+/F1 9 Tf 1 0 0 1 48 502 Tm (Tools & Platforms: Git/GitHub, Docker, AWS, Sanity CMS, GitHub Actions, Jest, Postman, Figma) Tj
+/F2 13 Tf 1 0 0 1 48 481 Tm (EDUCATION) Tj
+/F2 11 Tf 1 0 0 1 48 459 Tm (SRM Institute of Science and Technology) Tj
+/F1 9 Tf 1 0 0 1 48 441 Tm (B.Tech in Computer Science Engineering, 2022 - 2026 | CGPA 7.44/10) Tj
+/F2 13 Tf 1 0 0 1 48 420 Tm (CERTIFICATIONS) Tj
+/F1 9 Tf 1 0 0 1 48 398 Tm (Full Stack Web Development, Udemy | Database Management System, NPTEL) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002429 00000 n 
+0000002565 00000 n 
+0000004269 00000 n 
+0000004405 00000 n 
+0000004468 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+4517
+%%EOF

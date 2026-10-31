@@ -104,3 +104,4 @@ export default function AboutSectionNav({ sections }: { sections: readonly Secti
     </nav>
   );
 }
+

@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
-import ScreenshotPlaceholder from "@/components/ScreenshotPlaceholder";
 import { projects, getProjectBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -76,7 +75,7 @@ export default async function ProjectPage({
           All Work
         </Link>
 
-        <p className="text-[13.5px] text-blue mb-3">Project {project.number}</p>
+        <p className="text-[13.5px] text-gold mb-3">Project {project.number}</p>
         <h1 className="font-display font-medium tracking-[-0.02em] text-[13vw] sm:text-[8vw] lg:text-[5.5vw] leading-[0.98]">
           {project.name}
         </h1>
@@ -91,7 +90,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-hover
-              className="group inline-flex items-center gap-2 shrink-0 text-[15px] text-paper/70 hover:text-blue transition-colors duration-300"
+              className="group inline-flex items-center gap-2 shrink-0 text-[15px] text-paper/70 hover:text-gold transition-colors duration-300"
             >
               Visit Live Project
               <ArrowUpRight
@@ -101,64 +100,41 @@ export default async function ProjectPage({
             </a>
           )}
         </div>
-        <div className="mt-8 sm:mt-10">
-          <ScreenshotPlaceholder ratio="aspect-[16/9]" />
-        </div>
+        {project.image && <div className="mt-8 sm:mt-10"><Image src={project.image} alt={`${project.name} project screenshot`} width={1440} height={900} priority className="h-auto w-full border border-line object-contain" /></div>}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8 sm:mt-10 pb-8 sm:pb-10 border-b border-line">
-          <div>
+          {project.role && <div>
             <p className="text-[12.5px] text-muted mb-1">Role</p>
             <p className="text-[14.5px]">{project.role}</p>
-          </div>
-          <div className="col-span-2 sm:col-span-2">
+          </div>}
+          {project.technologies.length > 0 && <div className="col-span-2 sm:col-span-2">
             <p className="text-[12.5px] text-muted mb-1">Technology</p>
             <p className="text-[14.5px]">
               {project.technologies.length
                 ? project.technologies.join(", ")
                 : "—"}
             </p>
-          </div>
+          </div>}
           {project.result && (
             <div>
               <p className="text-[12.5px] text-muted mb-1">Result</p>
-              <p className="text-[14.5px] text-blue">{project.result}</p>
+              <p className="text-[14.5px] text-gold">{project.result}</p>
             </div>
           )}
         </div>
 
-        <Block heading="Overview" paragraphs={project.caseStudy.overview} />
-
-        {project.screenshots > 0 && (
-          <div className="py-8">
-            <ScreenshotPlaceholder ratio="aspect-[16/9]" />
-          </div>
-        )}
-
-        <Block heading="My Role" paragraphs={project.caseStudy.role} />
-        <Block heading="Key Features" paragraphs={project.caseStudy.features} />
-
-        {project.screenshots > 1 && (
-          <div className="py-8">
-            <ScreenshotPlaceholder ratio="aspect-[16/9]" />
-          </div>
-        )}
-
-        <Block heading="Challenge" paragraphs={project.caseStudy.challenge} />
-        <Block heading="Approach" paragraphs={project.caseStudy.approach} />
-
-        {project.screenshots > 2 && (
-          <div className="py-8">
-            <ScreenshotPlaceholder ratio="aspect-[16/9]" />
-          </div>
-        )}
-
-        <Block heading="Result" paragraphs={project.caseStudy.result} />
+        {project.caseStudy.overview.length > 0 && <Block heading="Overview" paragraphs={project.caseStudy.overview} />}
+        {project.caseStudy.role.length > 0 && <Block heading="My Role" paragraphs={project.caseStudy.role} />}
+        {project.caseStudy.features.length > 0 && <Block heading="Features" paragraphs={project.caseStudy.features} />}
+        {project.caseStudy.challenge.length > 0 && <Block heading="Challenge" paragraphs={project.caseStudy.challenge} />}
+        {project.caseStudy.approach.length > 0 && <Block heading="Approach" paragraphs={project.caseStudy.approach} />}
+        {project.caseStudy.result.length > 0 && <Block heading="Result" paragraphs={project.caseStudy.result} />}
 
         <div className="pt-16 mt-8 border-t border-line flex items-center justify-between">
           <span className="text-[13.5px] text-muted">Next Project</span>
           <Link
             href={`/work/${next.slug}`}
-            className="group inline-flex items-center gap-3 font-display text-[6vw] sm:text-[3vw] lg:text-[1.8vw] tracking-tight hover:text-blue transition-colors"
+            className="group inline-flex items-center gap-3 font-display text-[6vw] sm:text-[3vw] lg:text-[1.8vw] tracking-tight hover:text-gold transition-colors"
           >
             {next.name}
             <ArrowUpRight
@@ -171,3 +147,4 @@ export default async function ProjectPage({
     </article>
   );
 }
+

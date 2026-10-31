@@ -1,16 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CursorDot from "@/components/CursorDot";
 
-const siteUrl = "https://namansharma.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -19,34 +13,24 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Naman Sharma | Software Developer",
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: "Naman Sharma | Full Stack Developer",
   description:
-    "Software Developer specializing in full-stack and AI-integrated web applications using React, Next.js, Node.js and PostgreSQL.",
-  alternates: {
-    canonical: "/",
-  },
+    "Naman Sharma is a full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
+  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
-    title: "Naman Sharma | Software Developer",
+    title: "Naman Sharma | Full Stack Developer",
     description:
-      "Software Developer specializing in full-stack and AI-integrated web applications using React, Next.js, Node.js and PostgreSQL.",
-    url: siteUrl,
+      "Full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
+    ...(siteUrl ? { url: siteUrl } : {}),
     siteName: "Naman Sharma",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-      },
-    ],
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Naman Sharma | Software Developer",
+    card: "summary",
+    title: "Naman Sharma | Full Stack Developer",
     description:
-      "Software Developer specializing in full-stack and AI-integrated web applications using React, Next.js, Node.js and PostgreSQL.",
-    images: ["/opengraph-image"],
+      "Full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
   },
   robots: {
     index: true,
@@ -73,3 +57,4 @@ export default function RootLayout({
     </html>
   );
 }
+

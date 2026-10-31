@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
-import ScreenshotPlaceholder from "./ScreenshotPlaceholder";
 import Reveal from "./Reveal";
 import { cn } from "@/lib/utils";
 
@@ -27,12 +26,10 @@ export default function ProjectCard({
         <div className={cn("md:col-span-7", reverse && "[direction:ltr]")}>
           <Reveal>
             <Link
-              href={project.isPlaceholder ? "#" : `/work/${project.slug}`}
+              href={`/work/${project.slug}`}
               className={cn(
                 "group block",
-                project.isPlaceholder && "pointer-events-none",
               )}
-              aria-disabled={project.isPlaceholder}
             >
               <motion.div whileHover="hover" initial="rest" animate="rest">
                 <motion.div
@@ -54,14 +51,7 @@ export default function ProjectCard({
                       />
                     </div>
                   ) : (
-                    <ScreenshotPlaceholder
-                      label={
-                        project.isPlaceholder
-                          ? "COMING SOON"
-                          : "PROJECT SCREENSHOT"
-                      }
-                      ratio="aspect-[16/9]"
-                    />
+                    <div className="flex aspect-[16/9] items-end border border-line bg-ink-soft p-6 sm:p-10"><span className="font-display text-2xl text-paper/70">{project.name}</span></div>
                   )}
                 </motion.div>
               </motion.div>
@@ -71,13 +61,13 @@ export default function ProjectCard({
 
         <div className={cn("md:col-span-5", reverse && "[direction:ltr]")}>
           <Reveal delay={0.1}>
-            <span className="text-[13px] sm:text-[13.5px] text-muted">
+            <span className="font-mono text-xs text-muted">
               {project.number}
             </span>
             <h3 className="font-display font-medium tracking-tight text-[9vw] xs:text-[8vw] sm:text-[5vw] md:text-[4vw] lg:text-[2.6vw] leading-[1.05] mt-2 sm:mt-3">
               {project.name}
             </h3>
-            <p className="text-[13.5px] text-blue mt-2">{project.category}</p>
+            <p className="text-[13.5px] text-gold mt-2">{project.category}</p>
 
             <p className="mt-6 text-[15.5px] leading-relaxed text-paper/60 max-w-[46ch]">
               {project.description}
@@ -89,21 +79,20 @@ export default function ProjectCard({
               </p>
             )}
 
-            <div className="mt-6 flex flex-wrap gap-2">
+            {project.technologies.length > 0 && <div className="mt-6 flex flex-wrap gap-2">
               {project.technologies.map((t) => (
                 <span
                   key={t}
-                  className="text-[12.5px] text-paper/55 border border-line rounded-full px-3 py-1"
+                  className="font-mono text-[11px] text-paper/55 border border-line rounded-full px-3 py-1"
                 >
                   {t}
                 </span>
               ))}
-            </div>
+            </div>}
 
-            {!project.isPlaceholder ? (
-              <Link
+            <Link
                 href={`/work/${project.slug}`}
-                className="group mt-9 inline-flex items-center gap-2 text-[14px] font-medium border-b border-paper/30 pb-1 hover:border-blue hover:text-blue transition-colors"
+                className="group mt-9 inline-flex items-center gap-2 text-[14px] font-medium border-b border-paper/30 pb-1 hover:border-gold hover:text-gold transition-colors"
               >
                 View Case Study
                 <ArrowUpRight
@@ -111,14 +100,10 @@ export default function ProjectCard({
                   className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </Link>
-            ) : (
-              <span className="mt-9 inline-flex items-center gap-2 text-[14px] text-muted">
-                Case study coming soon
-              </span>
-            )}
           </Reveal>
         </div>
       </div>
     </article>
   );
 }
+

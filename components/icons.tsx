@@ -27,3 +27,4 @@ export function LinkedinMark({ size = 18, className }: { size?: number; classNam
     </svg>
   );
 }
+

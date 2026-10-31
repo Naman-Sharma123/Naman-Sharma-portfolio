@@ -7,8 +7,8 @@ import { site } from "@/data/site";
 
 const quickFacts = [
   { label: "Based in", value: site.location },
-  { label: "Focus", value: "Full-stack & AI" },
-  { label: "Currently", value: "Building at Acolyte Living" },
+  { label: "Focus", value: "Full-stack applications" },
+  { label: "Currently", value: "Acolyte Living" },
 ];
 
 export default function About() {
@@ -26,7 +26,6 @@ export default function About() {
                     fill
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 1024px) 320px, 380px"
-                    priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent pointer-events-none" />
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] text-paper/90 bg-ink/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-line">
@@ -43,26 +42,21 @@ export default function About() {
 
           <div className="lg:col-span-8">
             <Reveal>
-              <p className="text-[13px] uppercase tracking-wider text-muted mb-3">About Me</p>
+              <p className="section-label mb-3">01 / About</p>
               <h2 className="font-display font-medium tracking-[-0.02em] text-[8vw] sm:text-[5vw] lg:text-[3.2vw] leading-[1.05] max-w-[16ch]">
-                I build software from idea to production.
+                I build and ship production web apps.
               </h2>
             </Reveal>
 
             <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-[820px]">
               <Reveal delay={0.05}>
                 <p className="text-[16px] leading-relaxed text-paper/65">
-                  I&apos;m a Software Developer focused on full-stack web
-                  development and AI-integrated applications. I work across
-                  frontend interfaces, backend APIs, databases, content
-                  systems, and production deployments.
+                  I work directly with clients at Acolyte Living, turning requirements into live websites and internal tools. I&apos;ve delivered work across 8+ client projects.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="text-[16px] leading-relaxed text-paper/65">
-                  I&apos;ve worked on multiple production applications and
-                  client-facing platforms, taking ownership of features from
-                  development through deployment and ongoing improvement.
+                  I built a launch site that collected 1,000+ registrations on day one and an AMP for Email system that can send 20,000 emails per minute. I graduated in Computer Science in 2026 and am looking for a full-time developer role.
                 </p>
               </Reveal>
             </div>
@@ -85,7 +79,7 @@ export default function About() {
             <Reveal delay={0.25} className="mt-7 sm:mt-8 md:mt-9">
               <Link
                 href="/about"
-                className="group inline-flex items-start sm:items-center gap-2 text-[14px] sm:text-[15px] text-paper/80 hover:text-blue transition-colors max-w-full"
+                className="group inline-flex items-start sm:items-center gap-2 text-[14px] sm:text-[15px] text-paper/80 hover:text-gold transition-colors max-w-full"
               >
                 <span>
                   <span className="sm:hidden">Read my full story</span>
@@ -105,3 +99,4 @@ export default function About() {
     </section>
   );
 }
+

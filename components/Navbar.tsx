@@ -67,7 +67,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+              href={link.href}
                 className="text-[13.5px] text-paper/70 hover:text-paper transition-colors"
               >
                 {link.label}
@@ -78,17 +78,7 @@ export default function Navbar() {
                 {time} IST
               </span>
             )}
-            <a
-              href={site.resumeHref}
-              download
-              className="group inline-flex items-center gap-1.5 text-[13.5px] border border-line-strong rounded-full px-4 py-2 hover:border-blue hover:text-blue transition-colors"
-            >
-              Resume
-              <ArrowUpRight
-                size={14}
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
+            <a href={site.resumeHref} download className="text-xs text-muted transition-colors hover:text-gold">Download Resume</a>
           </div>
 
           <button
@@ -116,7 +106,7 @@ export default function Navbar() {
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
-                    href={link.href}
+                href={link.href}
                     onClick={() => setOpen(false)}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -141,3 +131,4 @@ export default function Navbar() {
     </header>
   );
 }
+

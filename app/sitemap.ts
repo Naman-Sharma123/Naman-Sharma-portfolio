@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
-const siteUrl = "https://namansharma.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!siteUrl) return [];
   const projectRoutes: MetadataRoute.Sitemap = projects
-    .filter((p) => !p.isPlaceholder)
     .map((p) => ({
       url: `${siteUrl}/work/${p.slug}`,
       lastModified: new Date(),

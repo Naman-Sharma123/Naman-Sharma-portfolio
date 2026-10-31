@@ -1,4 +1,4 @@
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import Container from "./Container";
 import { site } from "@/data/site";
 import { GithubMark, LinkedinMark } from "./icons";
@@ -115,3 +115,4 @@ export default function Footer() {
     </footer>
   );
 }
+
