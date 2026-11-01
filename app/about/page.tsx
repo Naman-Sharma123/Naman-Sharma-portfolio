@@ -12,7 +12,7 @@ import {
   education,
   qualifications,
 } from "@/data/about";
-import { experience } from "@/data/experience";
+import { aboutExperience as experience, aboutExperienceHighlights } from "@/data/about-experience";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -159,6 +159,14 @@ export default function AboutPage() {
                   Experience
                 </h2>
               </Reveal>
+              <div className="mb-10 grid grid-cols-2 gap-5 border-b border-line pb-8 sm:grid-cols-3 sm:gap-6 md:mb-14 md:gap-8 lg:grid-cols-5">
+                {aboutExperienceHighlights.map((highlight) => (
+                  <div key={highlight.label}>
+                    <p className="font-display text-[7vw] leading-none sm:text-[4vw] lg:text-[2.6vw]">{highlight.value}</p>
+                    <p className="mt-2 font-mono text-[11px] leading-snug text-muted sm:text-xs">{highlight.label}</p>
+                  </div>
+                ))}
+              </div>
               <div className="space-y-12 sm:space-y-16 md:space-y-20">
                 {experience.map((job, i) => (
                   <Reveal key={job.company} delay={i * 0.05}>
@@ -178,7 +186,7 @@ export default function AboutPage() {
                           {job.summary}
                         </p>
                         <ul className="space-y-3">
-                          {job.bullets.slice(0, 2).map((b, idx) => (
+                          {job.bullets.map((b, idx) => (
                             <li
                               key={idx}
                               className="flex gap-3 sm:gap-4 text-[14px] sm:text-[14.5px] leading-relaxed text-paper/60"

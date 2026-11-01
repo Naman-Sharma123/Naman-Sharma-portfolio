@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import Reveal from "./Reveal";
+import ProjectGallery from "./ProjectGallery";
 import { cn } from "@/lib/utils";
 
 export default function ProjectCard({
@@ -25,37 +25,15 @@ export default function ProjectCard({
       >
         <div className={cn("md:col-span-7", reverse && "[direction:ltr]")}>
           <Reveal>
-            <Link
-              href={`/work/${project.slug}`}
-              className={cn(
-                "group block",
+            <motion.div whileHover={{ scale: 1.015 }} transition={{ duration: 0.5 }}>
+              {project.images?.length ? (
+                <ProjectGallery images={project.images} projectName={project.name} linkHref={`/work/${project.slug}`} />
+              ) : (
+                <Link href={`/work/${project.slug}`} className="flex aspect-[16/9] items-end border border-line bg-ink-soft p-6 sm:p-10">
+                  <span className="font-display text-2xl text-paper/70">{project.name}</span>
+                </Link>
               )}
-            >
-              <motion.div whileHover="hover" initial="rest" animate="rest">
-                <motion.div
-                  variants={{
-                    rest: { scale: 1 },
-                    hover: { scale: 1.02 },
-                  }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {project.image ? (
-                    <div className="flex justify-center">
-                      <Image
-                        src={project.image}
-                        alt={`${project.name} project screenshot`}
-                        width={1200}
-                        height={750}
-                        sizes="(max-width: 768px) 100vw, 58vw"
-                        className="w-full h-auto rounded-[20px] object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex aspect-[16/9] items-end border border-line bg-ink-soft p-6 sm:p-10"><span className="font-display text-2xl text-paper/70">{project.name}</span></div>
-                  )}
-                </motion.div>
-              </motion.div>
-            </Link>
+            </motion.div>
           </Reveal>
         </div>
 
@@ -72,6 +50,12 @@ export default function ProjectCard({
             <p className="mt-6 text-[15.5px] leading-relaxed text-paper/60 max-w-[46ch]">
               {project.description}
             </p>
+
+            <ul className="mt-5 list-disc space-y-2.5 pl-5 text-[14px] leading-relaxed text-paper/65 marker:text-gold">
+              {project.highlights.map((highlight) => (
+                <li key={highlight} className="pl-1">{highlight}</li>
+              ))}
+            </ul>
 
             {project.result && (
               <p className="mt-6 font-display text-[1.6rem] leading-tight text-paper">

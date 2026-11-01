@@ -9,14 +9,14 @@ export default function Projects() {
       <Container>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10 md:mb-12">
           <Reveal>
-            <p className="section-label mb-3">02 / Selected work</p>
-            <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02]">Selected Work</h2>
+            <p className="section-label mb-3">02 / The work</p>
+            <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02]">Work in Motion</h2>
           </Reveal>
-          <Reveal delay={0.1}>
+          {/* <Reveal delay={0.1}>
             <p className="max-w-[38ch] text-[15px] text-paper/55 leading-relaxed md:text-right">
               Two projects: HIM and Skye Careers.
             </p>
-          </Reveal>
+          </Reveal> */}
         </div>
 
         <div>

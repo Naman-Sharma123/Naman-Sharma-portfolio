@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Container from "./Container";
-import { navLinks, site } from "@/data/site";
+import { navLinks } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 function useLocalTime() {
@@ -50,7 +50,7 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        scrolled ? "bg-ink/85 backdrop-blur-md border-b border-line" : "border-b border-transparent"
+        scrolled ? "bg-ink/85 backdrop-blur-md" : "bg-ink/30"
       )}
     >
       <Container>
@@ -78,14 +78,13 @@ export default function Navbar() {
                 {time} IST
               </span>
             )}
-            <a href={site.resumeHref} download className="text-xs text-muted transition-colors hover:text-gold">Download Resume</a>
           </div>
 
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 -mr-2"
+            className="md:hidden -mr-2 flex min-h-11 min-w-11 items-center justify-center"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -117,13 +116,13 @@ export default function Navbar() {
                   </motion.a>
                 ))}
               </div>
-              <a
-                href={site.resumeHref}
-                download
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-paper text-ink py-4 text-sm font-medium"
+              <Link
+                href="/resume"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-full bg-paper text-ink py-4 text-sm font-medium"
               >
-                Download Resume <ArrowUpRight size={16} />
-              </a>
+                Resume
+              </Link>
             </Container>
           </motion.div>
         )}
