@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
-  const resumeExists = existsSync(path.join(process.cwd(), "public", "Naman_Sharma_Resume.pdf"));
-  if (!resumeExists) console.error("Resume PDF missing: public/Naman_Sharma_Resume.pdf");
+  const resumeExists = existsSync(path.join(process.cwd(), "public", "Naman's-Resume.pdf"));
+  if (!resumeExists) console.error("Resume PDF missing: public/Naman's-Resume.pdf");
 
   return (
     <Container className="resume-page pb-24 pt-32 sm:pt-40">
@@ -23,10 +23,11 @@ export default function ResumePage() {
         <p className="section-label">Resume / 2026</p>
         <h1 className="section-title">Naman Sharma</h1>
         <p className="mt-3 text-gold">Full Stack Developer</p>
-        <p className="mt-4 text-sm text-paper/70">
-          {site.email} <span className="mx-2 text-muted">·</span>
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-paper/70">
+          <span>{site.email}</span>
+          <span className="text-muted" aria-hidden="true">·</span>
           <a className="underline" href={site.github}>GitHub</a>
-          <span className="mx-2 text-muted">·</span>
+          <span className="text-muted" aria-hidden="true">·</span>
           <a className="underline" href={site.linkedin}>LinkedIn</a>
         </p>
       </header>
@@ -66,7 +67,6 @@ export default function ResumePage() {
       <ResumeSection title="Education">
         <p className="font-display text-lg">SRM Institute of Science and Technology</p>
         <p>B.Tech in Computer Science Engineering, 2022 - 2026</p>
-        <p>CGPA 7.44/10</p>
       </ResumeSection>
 
       <ResumeSection title="Certifications">
@@ -78,7 +78,7 @@ export default function ResumePage() {
 
       <div className="mt-10">
         {resumeExists ? (
-          <a href={site.resumeHref} download="Naman_Sharma_Resume.pdf" className="inline-flex min-h-12 items-center bg-gold px-6 font-medium text-ink transition-colors hover:bg-gold-soft focus-visible:outline">Download Resume</a>
+          <a href={site.resumeHref} download="Naman's-Resume.pdf" className="inline-flex min-h-12 items-center bg-gold px-6 font-medium text-ink transition-colors hover:bg-gold-soft focus-visible:outline">Download Resume</a>
         ) : (
           <><button type="button" disabled className="inline-flex min-h-12 items-center bg-line px-6 font-medium text-muted">Download Resume</button><p className="mt-2 text-sm text-muted">Resume PDF is currently unavailable.</p></>
         )}

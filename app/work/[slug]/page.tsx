@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
+import ProjectGallery from "@/components/ProjectGallery";
 import { projects, getProjectBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -39,14 +39,12 @@ function Block({
           <p className="text-[13.5px] text-muted">{heading}</p>
         </Reveal>
       </div>
-      <div className="lg:col-span-8 space-y-5">
-        {paragraphs.map((p, i) => (
-          <Reveal key={i} delay={i * 0.05}>
-            <p className="text-[16px] leading-relaxed text-paper/65 max-w-[68ch]">
-              {p}
-            </p>
-          </Reveal>
-        ))}
+      <div className="lg:col-span-8">
+        <ul className="list-disc space-y-3 pl-5 text-[16px] leading-relaxed text-paper/65 marker:text-gold">
+          {paragraphs.map((p) => (
+            <li key={p} className="max-w-[68ch] pl-1">{p}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -79,7 +77,7 @@ export default async function ProjectPage({
         <h1 className="font-display font-medium tracking-[-0.02em] text-[13vw] sm:text-[8vw] lg:text-[5.5vw] leading-[0.98]">
           {project.name}
         </h1>
-        <div className="mt-5 flex items-center justify-between gap-8">
+        <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
           <p className="text-[16px] md:text-[18px] text-paper/60">
             {project.category}
           </p>
@@ -100,7 +98,7 @@ export default async function ProjectPage({
             </a>
           )}
         </div>
-        {project.image && <div className="mt-8 sm:mt-10"><Image src={project.image} alt={`${project.name} project screenshot`} width={1440} height={900} priority className="h-auto w-full border border-line object-contain" /></div>}
+        {project.images?.length ? <div className="mt-8 sm:mt-10"><ProjectGallery images={project.images} projectName={project.name} /></div> : null}
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8 sm:mt-10 pb-8 sm:pb-10 border-b border-line">
           {project.role && <div>
@@ -130,7 +128,7 @@ export default async function ProjectPage({
         {project.caseStudy.approach.length > 0 && <Block heading="Approach" paragraphs={project.caseStudy.approach} />}
         {project.caseStudy.result.length > 0 && <Block heading="Result" paragraphs={project.caseStudy.result} />}
 
-        <div className="pt-16 mt-8 border-t border-line flex items-center justify-between">
+        <div className="pt-10 sm:pt-16 mt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">
           <span className="text-[13.5px] text-muted">Next Project</span>
           <Link
             href={`/work/${next.slug}`}

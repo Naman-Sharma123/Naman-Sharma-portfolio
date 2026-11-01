@@ -11,7 +11,8 @@ const icons = {
   "Socket.io": "socketdotio", PostgreSQL: "postgresql", MySQL: "mysql",
   MongoDB: "mongodb", SQLite: "sqlite", "Git/GitHub": "github", Docker: "docker",
   "Sanity CMS": "sanity", "GitHub Actions": "githubactions", Jest: "jest",
-  Postman: "postman", Figma: "figma",
+  Postman: "postman", Figma: "figma", GSAP: "gsap", "Three.js": "threedotjs",
+  "React Three Fiber": "react", Razorpay: "razorpay", PostHog: "posthog", Sharp: "sharp",
 };
 const base = path.join(process.cwd(), "node_modules", "simple-icons", "icons");
 const entries = Object.entries(icons).map(([label, slug]) => {

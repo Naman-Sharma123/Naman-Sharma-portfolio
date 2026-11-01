@@ -7,9 +7,9 @@ export default function Experience() {
     <section id="experience" className="py-12 sm:py-14 md:py-16 border-t border-line">
       <Container>
         <Reveal>
-          <p className="section-label mb-3">03 / Experience</p>
+          <p className="section-label mb-3">03 / THE JOURNEY</p>
           <h2 className="font-display font-medium tracking-[-0.02em] text-[9vw] sm:text-[6vw] lg:text-[3.4vw] leading-[1.02] mb-8 sm:mb-10 md:mb-12">
-            Experience
+            The Path So Far.
           </h2>
         </Reveal>
 
