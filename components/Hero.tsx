@@ -153,7 +153,7 @@ export default function Hero() {
         >
           {/* Open-to-work badge + heading */}
           <div className="order-1 flex flex-col items-start gap-5 sm:gap-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:self-end">
-            <motion.a
+            {/* <motion.a
               href="#contact"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -176,7 +176,7 @@ export default function Hero() {
                 size={14}
                 className="text-emerald-200/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </motion.a>
+            </motion.a> */}
 
             <motion.h1
               variants={staggerContainer(0.08, 0.12)}

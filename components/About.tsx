@@ -84,7 +84,7 @@ export default function About() {
                 <span>
                   <span className="sm:hidden">Read my full story</span>
                   <span className="hidden sm:inline">
-                    Read my full story — education, experience &amp; more
+                    Read my full story — Education, Experience &amp; more
                   </span>
                 </span>
                 <ArrowUpRight
