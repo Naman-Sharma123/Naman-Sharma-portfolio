@@ -55,7 +55,11 @@ export default function Contact() {
 
             <a
               href={site.resumeHref}
+<<<<<<< HEAD
               download="Naman's-Resume.pdf"
+=======
+              download={site.resumeFile}
+>>>>>>> 25817bb (phone view)
               className="inline-flex min-h-12 items-center gap-2 border border-charcoal/25 px-5 py-3 text-[15px] font-medium text-charcoal transition-colors hover:border-cobalt hover:text-cobalt"
             >
               <Download size={15} />
