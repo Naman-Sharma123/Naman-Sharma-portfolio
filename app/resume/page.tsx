@@ -16,11 +16,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   const resumeExists = existsSync(
-<<<<<<< HEAD
-    path.join(process.cwd(), "public", "Naman's-Resume.pdf")
-=======
     path.join(process.cwd(), "public", site.resumeFile)
->>>>>>> 25817bb (phone view)
   );
 
   return (
@@ -129,11 +125,7 @@ export default function ResumePage() {
           {resumeExists ? (
             <a
               href={site.resumeHref}
-<<<<<<< HEAD
-              download="Naman's-Resume.pdf"
-=======
               download={site.resumeFile}
->>>>>>> 25817bb (phone view)
               className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-cobalt px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cobalt-hover"
             >
               <Download size={16} />

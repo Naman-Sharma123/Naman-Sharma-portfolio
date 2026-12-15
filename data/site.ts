@@ -20,12 +20,8 @@ export const site = {
   email: "namansh7022@gmail.com",
   github: "https://github.com/Naman-Sharma123",
   linkedin: "https://www.linkedin.com/in/naman-sharma-09a32924b/",
-<<<<<<< HEAD
-  resumeHref: "/Naman's-Resume.pdf",
-=======
   resumeFile: "Naman_Sharma_Developer.pdf",
   resumeHref: "/Naman_Sharma_Developer.pdf",
->>>>>>> 25817bb (phone view)
   location: "Delhi, India",
 };
 
