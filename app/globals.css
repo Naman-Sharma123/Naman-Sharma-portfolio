@@ -1,51 +1,58 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 @import "tailwindcss";
 
 :root {
-  --color-ink: #0a0a0b;
-  --color-ink-soft: #131315;
-  --color-paper: #f6f4ef;
-  --color-paper-dim: #d8d6d0;
-  --color-gold: #c7a66a;
-  --color-gold-soft: #dfc28b;
-  --color-muted: #8c8c92;
-  --color-line: rgba(246, 244, 239, 0.12);
-  --color-line-strong: rgba(246, 244, 239, 0.22);
+  --color-ivory: #F7F6F2;
+  --color-charcoal: #171717;
+  --color-warm-grey: #77756F;
+  --color-cobalt: #315BDB;
+  --color-cobalt-hover: #2448B8;
+  --color-beige: #E9E7E0;
+  --color-border: #D8D6CF;
+  --color-dark-bg: #171717;
+  --color-dark-text: #FFFFFF;
+  --color-dark-muted: #B5B5B5;
+  --color-dark-border: rgba(255, 255, 255, 0.16);
 }
 
 @theme inline {
-  --color-ink: var(--color-ink);
-  --color-ink-soft: var(--color-ink-soft);
-  --color-paper: var(--color-paper);
-  --color-paper-dim: var(--color-paper-dim);
-  --color-gold: var(--color-gold);
-  --color-gold-soft: var(--color-gold-soft);
-  --color-muted: var(--color-muted);
-  --color-line: var(--color-line);
-  --color-line-strong: var(--color-line-strong);
+  --color-ivory: var(--color-ivory);
+  --color-charcoal: var(--color-charcoal);
+  --color-warm-grey: var(--color-warm-grey);
+  --color-cobalt: var(--color-cobalt);
+  --color-cobalt-hover: var(--color-cobalt-hover);
+  --color-beige: var(--color-beige);
+  --color-border: var(--color-border);
+  --color-dark-bg: var(--color-dark-bg);
+  --color-dark-text: var(--color-dark-text);
+  --color-dark-muted: var(--color-dark-muted);
+  --color-dark-border: var(--color-dark-border);
 
-  --font-display: "Bricolage Grotesque", Georgia, serif;
-  --font-sans: "Instrument Sans", "Trebuchet MS", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
 
   --breakpoint-xs: 30rem;
 }
 
 * {
-  border-color: var(--color-line);
+  border-color: var(--color-border);
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-ink);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   padding-left: env(safe-area-inset-left);
@@ -53,12 +60,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-paper);
+  background: var(--color-cobalt);
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -66,18 +73,11 @@ body {
 .font-display {
   font-family: var(--font-display);
 }
-.section-label, .resume-date { font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
-.section-title { font-family: var(--font-display); font-weight: 500; letter-spacing: -.04em; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1; margin-top: .8rem; }
-.skill-title { color: transparent; text-transform: uppercase; -webkit-text-stroke: 1px var(--color-gold); font-size: clamp(2rem, 5.3vw, 4.5rem); }
-.skill-branch::before { content: ""; position: absolute; left: -2.5rem; top: 1.2rem; width: 1.45rem; border-top: 2px solid var(--color-gold); }
-.skill-scroll { scrollbar-color: var(--color-gold) var(--color-ink-soft); scrollbar-width: thin; }
-.skill-scroll::-webkit-scrollbar { height: 6px; }
-.skill-scroll::-webkit-scrollbar-track { background: var(--color-ink-soft); }
-.skill-scroll::-webkit-scrollbar-thumb { background: var(--color-gold); }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -98,10 +98,21 @@ body {
 }
 
 @media print {
-  body { background: #fff; color: #111; }
-  body > header, body > footer { display: none !important; }
-  .resume-page { width: 100% !important; max-width: none !important; padding: 0 !important; color: #111; }
-  .resume-page section { grid-template-columns: 1fr !important; break-inside: avoid; color: #222 !important; }
-  .resume-page h1, .resume-page h2, .resume-page h3, .resume-page strong { color: #111 !important; }
-  .resume-page a { color: #111 !important; }
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+  }
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+  .resume-page {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    color: #171717 !important;
+  }
+  .resume-page section {
+    break-inside: avoid;
+  }
 }

@@ -1,116 +1,239 @@
 import { HIM_REGISTRATIONS, projectUrls } from "@/data/site";
 
+export type ProjectCategory =
+  | "All"
+  | "Full Stack"
+  | "Frontend & UI"
+  | "Production Systems"
+  | "Experiments";
+
+export const projectCategories: ProjectCategory[] = [
+  "All",
+  "Full Stack",
+  "Frontend & UI",
+  "Production Systems",
+  "Experiments",
+];
+
 export type Project = {
   slug: string;
   number: string;
   name: string;
+  tagline: string;
   category: string;
+  filterCategories: Exclude<ProjectCategory, "All">[];
+  tier: "flagship" | "editorial";
   description: string;
   highlights: string[];
   role: string;
   technologies: string[];
   liveUrl?: string;
-  result?: string;
+  githubUrl?: string;
+  result: string;
   images?: string[];
-  caseStudy: { overview: string[]; role: string[]; features: string[]; challenge: string[]; approach: string[]; result: string[] };
+  previewMeta?: {
+    domain: string;
+    architectureNodes: string[];
+    metric: string;
+    metricLabel: string;
+  };
+  caseStudy: {
+    problem: string[];
+    solution: string[];
+    role: string[];
+    architecture: string[];
+    challenges: string[];
+    results: string[];
+  };
 };
 
 export const projects: Project[] = [
-   {
-    slug: "him", number: "01", name: "HIM", category: "Full Stack E-Commerce Website",
-    description: "A clothing store that feels like a fashion show. Drag the mannequins, change the outfit and land straight on checkout. Built entirely by me.",
+  {
+    slug: "him",
+    number: "01",
+    name: "HIM World",
+    tagline: "An immersive fashion-commerce experience.",
+    category: "Full Stack E-Commerce",
+    filterCategories: ["Full Stack", "Frontend & UI"],
+    tier: "flagship",
+    description:
+      "An influencer-led clothing store engineered like a digital fashion show: 360° draggable mannequins, a 50+ question conditional launch questionnaire, and Razorpay checkout.",
     highlights: [
-      // "Built draggable 360° mannequins from video frames, with outfit switching and links to each product page.",
-      // "Created a dynamic product catalogue and admin panel for managing clothing, images, prices and details.",
-      // "Integrated Razorpay checkout with order management for the full ecommerce flow.",
-      // "Added a launch registration flow that collected 1,000+ registrations within 24 hours.",
+      "50+ question conditional first-launch questionnaire with interactive scroll-motion reveal.",
+      "1,000+ registrations within 24 hours at a 50% completion rate.",
+      "Draggable 360° mannequins built from frame-scrubbed video, linked directly to product pages.",
+      "Dynamic product catalogue, admin panel for non-technical staff, and Razorpay order management.",
     ],
-    role: "Sole developer",
-    technologies: ["Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "GSAP",
-  "Three.js",
-  "React Three Fiber",
-  "MySQL",
-  "Razorpay",
-  "PostHog",
-  "Sharp",],
-    liveUrl: projectUrls.him, result: `${HIM_REGISTRATIONS} registrations within 24 hours`, images: [
+    role: "Sole Full Stack Developer",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Three.js",
+      "React Three Fiber",
+      "MySQL",
+      "Razorpay",
+      "PostHog",
+      "Sharp",
+    ],
+    liveUrl: projectUrls.him,
+    result: `${HIM_REGISTRATIONS} registrations in 24h`,
+    images: [
       "/projects/Him/him-homepage.webp",
       "/projects/Him/him-characterpage.webp",
       "/projects/Him/him-menequene.webp",
     ],
     caseStudy: {
-      overview: [
-        "HIM is the online store for an influencer-led clothing brand. Instead of a plain product grid, customers drag mannequins around in 360°, switch between outfits, and click through to the exact product page and a smooth checkout with Razorpay payments.",
-        "The brand launched to an existing audience, so the site had to feel polished and work properly from day one."
+      problem: [
+        "An influencer-led clothing brand needed a day-one launch experience that stood apart from generic e-commerce grids while handling high launch-day traffic.",
+        "Non-technical staff also needed full control over dresses, pricing, imagery, and launch registrations without touching code or the database.",
+      ],
+      solution: [
+        "Built an interactive launch journey featuring a 50+ question conditional questionnaire, a custom scroll-motion completion experience, and 360° draggable mannequins.",
+        "Engineered a complete full-stack commerce flow with dynamic product pages, a custom admin CMS, and Razorpay checkout with order tracking.",
       ],
       role: [
-        "I was the only developer. I built the frontend, backend, database, payments, admin panel and deployment, and worked directly with the head designer on the mannequin experience."
+        "Sole developer responsible for frontend architecture, backend APIs, MySQL schema, Razorpay payment integration, admin panel, and production deployment.",
+        "Worked directly with the head designer to translate mannequin video shoots into smooth, responsive interactive controls.",
       ],
-      features: [
-        "Draggable 360° mannequins that look like a live 3D model but are built from video frames.",
-        "Outfit switching between mannequins, with a click that redirects to that product's page.",
-        "Checkout flow with Razorpay payment integration and order management.",
-        "Admin panel where a non-coder can change prices and upload new clothes that go live on the site without touching code or the database.",
-        "Registration flow that collected sign-ups during the launch."
+      architecture: [
+        "Next.js App Router frontend with TypeScript, Tailwind CSS, GSAP, Three.js / React Three Fiber, and Sharp for image optimization.",
+        "Frame-extraction pipeline converting mannequin videos into scrub-mapped sequences synced to pointer drag state.",
+        "MySQL-backed product, order, and questionnaire persistence paired with PostHog analytics and Razorpay webhooks.",
       ],
-      challenge: [
-        "Most of my time went into the mannequin experience. The head designer gave me videos of the different mannequins, and I had to show them in slides, link them to each other when the clothes change, and add drag-to-rotate, all without lag. It was my first time doing anything like this.",
-        "The second big piece was the admin panel. Every part of a single dress (images, price, details, pages) had to be dynamic so that someone who doesn't code could run the store."
+      challenges: [
+        "Rendering smooth 360° mannequin rotation and outfit switching without lag across mobile and desktop viewports.",
+        "Making every aspect of a garment—images, pricing, descriptions, and routes—fully data-driven for non-technical store operators.",
       ],
-      approach: [
-        "I researched how to turn videos into frames and how to map drag position to movement, then wrote a JavaScript script that converts each video into frames. I wired the frames so that dragging scrubs through them and the result doesn't look like a video.",
-        "I built and tested the whole flow on one mannequin first, all the way to the checkout page. Once it worked, I repeated the same process for every other video and optimised them so the experience stayed smooth.",
-        "For the admin panel, I made each dress fully data-driven, so uploading or editing an item in the panel updates the live site."
-      ],
-      result: [
-        `${HIM_REGISTRATIONS} registrations within 24 hours of launch.`,
-        "The mannequin experience was highly appreciated by my seniors, and the admin panel lets non-technical staff run the store on their own."
+      results: [
+        "Collected 1,000+ registrations within 24 hours of launch with a 50% questionnaire completion rate.",
+        "Enabled non-technical team members to manage live inventory, pricing, and drops independently.",
       ],
     },
   },
   {
-    slug: "skye-careers", number: "02", name: "Skye Careers", category: "Careers Platform",
-    description: "A job platform for students and busy job seekers who don't have time to tailor a resume for every job description. It brings fresh jobs into one place so you can find and apply faster.",
+    slug: "skye-careers",
+    number: "02",
+    name: "Skye Careers",
+    tagline: "A job discovery and aggregation platform.",
+    category: "Full Stack Platform & Data Pipeline",
+    filterCategories: ["Full Stack", "Production Systems"],
+    tier: "flagship",
+    description:
+      "Built for students and busy job seekers: aggregates fresh listings across multiple sources, resolves third-party redirects into direct apply links, and refreshes PostgreSQL daily.",
     highlights: [
-      // "Built the job scraping pipeline, backend, database and frontend end to end.",
-      // "Resolved third-party URLs to direct job pages so listings lead applicants to the right place.",
-      // "Refreshed listings daily by removing old jobs and adding new ones.",
-      // "Scaled the scraper to collect 25,000+ jobs after an initial 6,000-job test run.",
+      "Collected nearly 20,000 jobs in a development run (scaled from an initial 6,000-job test run).",
+      "Multi-source automated scraping workflows with daily stale-job pruning.",
+      "Custom URL resolver converting third-party aggregator links into direct company job URLs.",
+      "PostgreSQL-backed search, filtering, and backend processing pipeline.",
     ],
-    role: "Full stack developer",
-    technologies: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "REST APIs", "Web Scraping"],
+    role: "End-to-End Full Stack Developer",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "Web Scraping",
+    ],
+    liveUrl: projectUrls.skye,
+    githubUrl: projectUrls.skyeGithub,
+    result: "~20,000 jobs collected in dev run",
+    images: [
+      "/projects/Skye/skye-homepage.png",
+      "/projects/Skye/skye-jobs.png",
+      "/projects/Skye/skye-internships.png",
+    ],
+    previewMeta: {
+      domain: "career-puce-one.vercel.app",
+      architectureNodes: [
+        "Multi-Source Scrapers",
+        "URL Resolver Worker",
+        "PostgreSQL Store",
+        "Next.js Search UI",
+      ],
+      metric: "~20,000",
+      metricLabel: "Jobs indexed in development run",
+    },
     caseStudy: {
-      overview: [
-        "Skye Careers started from a simple problem: students and people with busy schedules don't have time to build a different resume for every job description and then work through different platforms and ATS systems.",
-        "I set out to build a platform that brings jobs into one place."
+      problem: [
+        "Students and early-career applicants spend hours bouncing across fragmented job boards and ATS portals with stale or broken listings.",
+        "Initial 6,000-job test scrapes revealed that raw links pointed back to third-party aggregators rather than actual employer application pages.",
+      ],
+      solution: [
+        "Engineered an end-to-end job aggregation platform that scrapes multiple sources, resolves redirect chains to direct job URLs, and surfaces clean listings in a fast Next.js interface.",
       ],
       role: [
-        "I built it end to end: the scraping system, the backend, the database, the connection to the frontend, and the frontend design."
+        "Owned the entire stack: scraping pipelines, URL resolution worker, PostgreSQL schema and queries, REST APIs, and frontend UI/UX.",
       ],
-      features: [
-        "Automated job scraping from third-party sources.",
-        "A URL resolver that turns third-party links into the real job links.",
-        "Daily refresh that removes old jobs and shows new ones.",
-        "A database that is kept up to date over time.",
-        "A frontend whose design I chose and built myself."
+      architecture: [
+        "Automated Node.js scraping and normalization pipeline feeding a structured PostgreSQL database.",
+        "URL resolution stage that follows and validates third-party links before persisting canonical apply URLs.",
+        "Daily refresh cycle that expires closed roles and indexes newly discovered openings.",
       ],
-     challenge: [
-  "I spent most of my time on the backend. I first scraped 6,000 jobs as a test, and when I checked them, the job URLs pointed to the third-party source I scraped from, not to the real job pages. The data looked complete but wasn't usable.",
-  "The hardest part was fixing this: building a URL resolver for the third-party links and keeping the job data fresh."
-],
-approach: [
-  "I built a URL resolver to resolve each third-party link, then set up the pipeline to remove old jobs, add new ones daily, and update the database over time.",
-  "Once the test run worked, I scaled the scraper up to 25,000+ jobs. After the backend was stable, I connected it to the frontend and redesigned the interface to my own design choices."
-],
-result: [
-  "Scraped 25,000+ jobs after a 6,000-job test run, with the listings refreshed daily."
-],
+      challenges: [
+        "Resolving inconsistent third-party redirect URLs at scale without stalling the ingestion pipeline.",
+        "Keeping thousands of listings deduplicated and fresh across daily automated runs.",
+      ],
+      results: [
+        "Scaled from a 6,000-job proof-of-concept to nearly 20,000 jobs collected in a development run.",
+        "Delivered a fast, centralized discovery experience with verified direct application links.",
+      ],
+    },
+  },
+  {
+    slug: "algorithm-visualizer",
+    number: "03",
+    name: "Algorithm Visualizer",
+    tagline: "Interactive sorting and searching algorithm visualizer.",
+    category: "Frontend & Interactive Systems",
+    filterCategories: ["Frontend & UI", "Experiments"],
+    tier: "flagship",
+    description:
+      "An interactive web application for visualizing classic sorting and searching algorithms step by step, complete with real-time array animations, audio cues, and syntax-highlighted source code.",
+    highlights: [
+      "Visualizes 5 sorting algorithms: Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, and Selection Sort.",
+      "Visualizes 2 searching algorithms: Binary Search and Linear Search with step-by-step state highlighting.",
+      "Interactive audio feedback cues and Prism.js syntax-highlighted code inspection alongside live execution.",
+      "Dark and light theme support built with vanilla JavaScript, HTML5, and CSS3.",
+    ],
+    role: "Frontend Developer",
+    technologies: ["JavaScript (ES6+)", "HTML5", "CSS3", "Prism.js"],
+    liveUrl: "https://algorithm-visualizer123.netlify.app/",
+    githubUrl: "https://github.com/Naman-Sharma123/Algorithm_Visualizer",
+    result: "7 classic algorithms visualized live",
+    images: [
+      "/projects/Algo/algo-homepage.png",
+      "/projects/Algo/algo-sorting.png",
+      "/projects/Algo/algo-searching.png",
+    ],
+    caseStudy: {
+      problem: [
+        "Understanding how sorting and searching algorithms compare, swap, and partition data in memory is difficult from static textbook pseudocode alone.",
+      ],
+      solution: [
+        "Built a browser-based visualizer that animates array comparisons, swaps, and search boundaries in real time alongside syntax-highlighted JavaScript implementations.",
+      ],
+      role: [
+        "Implemented the sorting and searching visualization engines, interactive DOM controls, audio feedback hooks, and responsive UI.",
+      ],
+      architecture: [
+        "Modular vanilla JavaScript implementations for Bubble, Insertion, Merge, Quick, and Selection Sort plus Linear and Binary Search.",
+        "Async step-delay loop synchronizing DOM bar heights/colors, Web Audio sound effects, and Prism.js code panels.",
+      ],
+      challenges: [
+        "Keeping recursive algorithms like Merge Sort and Quick Sort smooth and interruptible during live step-by-step async animations.",
+      ],
+      results: [
+        "Shipped a live interactive learning tool covering 7 foundational CS algorithms deployed on Netlify.",
+      ],
     },
   },
 ];
 
-export function getProjectBySlug(slug: string) { return projects.find((project) => project.slug === slug); }
+export function getProjectBySlug(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}

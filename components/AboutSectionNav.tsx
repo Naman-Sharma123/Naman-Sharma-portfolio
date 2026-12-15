@@ -47,17 +47,19 @@ function NavLink({
     <a
       href={`#${id}`}
       className={cn(
-        "transition-colors duration-300 whitespace-nowrap",
+        "whitespace-nowrap transition-colors duration-200",
         variant === "mobile"
           ? cn(
-              "text-[13px] px-3.5 py-1.5 rounded-full border",
+              "rounded-sm border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider",
               active
-                ? "text-paper border-line-strong bg-ink-soft"
-                : "text-paper/50 border-line hover:text-paper/75"
+                ? "border-cobalt bg-cobalt text-white"
+                : "border-border bg-ivory text-warm-grey hover:text-charcoal"
             )
           : cn(
-              "text-[14px] block",
-              active ? "text-paper" : "text-paper/45 hover:text-paper/75"
+              "block border-l-2 pl-3 text-sm",
+              active
+                ? "border-cobalt font-medium text-charcoal"
+                : "border-border text-warm-grey hover:text-charcoal"
             )
       )}
     >
@@ -72,9 +74,9 @@ export function AboutMobileNav({ sections }: { sections: readonly Section[] }) {
   return (
     <nav
       aria-label="About page sections"
-      className="lg:hidden sticky top-[76px] z-40 -mx-5 sm:-mx-6 md:-mx-10 px-5 sm:px-6 md:px-10 py-3.5 bg-ink/90 backdrop-blur-md border-b border-line"
+      className="-mx-5 sticky top-[72px] z-40 border-b border-border bg-ivory/92 px-5 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:hidden"
     >
-      <ul className="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
+      <ul className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
         {sections.map(({ id, label }) => (
           <li key={id} className="shrink-0">
             <NavLink id={id} label={label} active={active === id} variant="mobile" />
@@ -91,10 +93,12 @@ export default function AboutSectionNav({ sections }: { sections: readonly Secti
   return (
     <nav
       aria-label="About page sections"
-      className="hidden lg:block sticky top-[120px] self-start"
+      className="sticky top-[110px] hidden self-start lg:block"
     >
-      <p className="text-[12px] uppercase tracking-[0.14em] text-muted mb-5">On this page</p>
-      <ul className="space-y-3">
+      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-warm-grey">
+        On this page
+      </p>
+      <ul className="space-y-2.5">
         {sections.map(({ id, label }) => (
           <li key={id}>
             <NavLink id={id} label={label} active={active === id} variant="desktop" />
@@ -104,4 +108,3 @@ export default function AboutSectionNav({ sections }: { sections: readonly Secti
     </nav>
   );
 }
-

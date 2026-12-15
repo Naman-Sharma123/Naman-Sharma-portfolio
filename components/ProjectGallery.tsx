@@ -29,7 +29,10 @@ export default function ProjectGallery({
   };
 
   return (
-    <div className="group relative isolate aspect-[2/1] overflow-hidden rounded-xl border border-line bg-ink-soft sm:rounded-2xl">
+    <div
+      data-cursor-label={linkHref ? "Read Case Study" : undefined}
+      className="group relative isolate aspect-[16/10] overflow-hidden bg-beige"
+    >
       {images.map((src, index) => (
         <Image
           key={src}
@@ -37,8 +40,11 @@ export default function ProjectGallery({
           alt={`${projectName} screenshot ${index + 1} of ${images.length}`}
           fill
           priority={index === 0}
-          sizes="(max-width: 768px) 100vw, 58vw"
-          className={`object-cover transition-opacity duration-700 ${index === active ? "opacity-100" : "opacity-0"}`}
+          quality={95}
+          sizes="(max-width: 768px) 100vw, 62vw"
+          className={`object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+            index === active ? "opacity-100" : "opacity-0"
+          }`}
           aria-hidden={index !== active}
         />
       ))}
@@ -53,26 +59,29 @@ export default function ProjectGallery({
 
       {images.length > 1 && (
         <>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-black/65 to-transparent" />
-          <div className="absolute inset-x-3 top-1/2 z-30 flex -translate-y-1/2 items-center justify-between sm:inset-x-4">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-charcoal/50 to-transparent" />
+          <div className="absolute inset-x-3 top-1/2 z-30 flex -translate-y-1/2 items-center justify-between opacity-90 transition-opacity group-hover:opacity-100 sm:inset-x-4">
             <button
               type="button"
               aria-label={`Previous ${projectName} screenshot`}
               onClick={() => change(-1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline"
+              className="flex h-10 w-10 items-center justify-center bg-charcoal/80 text-white transition-colors hover:bg-cobalt"
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={17} />
             </button>
             <button
               type="button"
               aria-label={`Next ${projectName} screenshot`}
               onClick={() => change(1)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline"
+              className="flex h-10 w-10 items-center justify-center bg-charcoal/80 text-white transition-colors hover:bg-cobalt"
             >
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </button>
           </div>
-          <span aria-live="polite" className="absolute bottom-3 right-4 z-30 font-mono text-xs text-white/90">
+          <span
+            aria-live="polite"
+            className="absolute bottom-3 right-4 z-30 bg-charcoal/85 px-2.5 py-1 text-xs font-medium text-white"
+          >
             {active + 1} / {images.length}
           </span>
         </>

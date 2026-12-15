@@ -1,118 +1,81 @@
-import { Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Container from "./Container";
 import { site } from "@/data/site";
 import { GithubMark, LinkedinMark } from "./icons";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-[#0b0b0b]">
-      <Container className="py-14 sm:py-16 translate-y-5">
-        {/* Main footer row */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-10">
-          {/* Name */}
+    <footer className="border-t border-border bg-ivory text-charcoal">
+      <Container className="py-10 sm:py-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-[18px] sm:text-[20px] font-medium text-paper">
+            <p className="font-display text-lg font-medium tracking-tight text-charcoal">
               {site.name}
             </p>
-
-            <p className="mt-1 text-[15px] sm:text-[16px] text-muted">
-              {site.role}
+            <p className="mt-1 text-sm text-warm-grey">
+              {site.role} at {site.company} · {site.location}
             </p>
           </div>
 
-          {/* Social icons */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-charcoal/80">
+            <Link href="/#work" className="transition-colors hover:text-cobalt">
+              Work
+            </Link>
+            <Link href="/#impact" className="transition-colors hover:text-cobalt">
+              Impact
+            </Link>
+            <Link href="/#experience" className="transition-colors hover:text-cobalt">
+              Experience
+            </Link>
+            <Link href="/about" className="transition-colors hover:text-cobalt">
+              About
+            </Link>
+            <Link href="/resume" className="transition-colors hover:text-cobalt">
+              Resume
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-4 text-charcoal">
             <a
               href={site.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="GitHub"
-              className="
-                group
-                flex h-11 w-11
-                items-center justify-center
-                rounded-full
-                text-muted
-                transition-all duration-300
-                hover:bg-paper
-                hover:text-ink
-                hover:-translate-y-1
-              "
+              className="transition-colors hover:text-cobalt"
             >
-              <GithubMark
-                size={24}
-                className="transition-transform duration-300 group-hover:scale-110"
-              />
+              <GithubMark size={19} />
             </a>
-
             <a
               href={site.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="
-                group
-                flex h-11 w-11
-                items-center justify-center
-                rounded-full
-                text-muted
-                transition-all duration-300
-                hover:bg-paper
-                hover:text-ink
-                hover:-translate-y-1
-              "
+              className="transition-colors hover:text-cobalt"
             >
-              <LinkedinMark
-                size={24}
-                className="transition-transform duration-300 group-hover:scale-110"
-              />
+              <LinkedinMark size={19} />
             </a>
-
             <a
               href={`mailto:${site.email}`}
               aria-label="Email"
-              className="
-                group
-                flex h-11 w-11
-                items-center justify-center
-                rounded-full
-                text-muted
-                transition-all duration-300
-                hover:bg-paper
-                hover:text-ink
-                hover:-translate-y-1
-              "
+              className="transition-colors hover:text-cobalt"
             >
-              <Mail
-                size={24}
-                strokeWidth={1.8}
-                className="transition-transform duration-300 group-hover:scale-110"
-              />
+              <Mail size={19} />
             </a>
           </div>
+        </div>
 
-          {/* Copyright */}
-          <p className="text-[14px] sm:text-[15px] text-muted">
-            © {new Date().getFullYear()} {site.name}
-          </p>
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-sm text-warm-grey sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <a
+            href="#main-content"
+            className="inline-flex items-center gap-1 text-charcoal/80 transition-colors hover:text-cobalt"
+          >
+            Back to top
+            <ArrowUpRight size={14} />
+          </a>
         </div>
       </Container>
-
-      {/* White bottom reveal */}
-      <div
-        className="
-          relative
-          h-[90px]
-          bg-[#f5f3ef]
-          rounded-t-[100%]
-          scale-x-[1.15]
-          translate-y-[38px]
-          transition-transform
-          duration-500
-          hover:translate-y-[25px]
-        "
-      />
     </footer>
   );
 }
-
