@@ -1,16 +1,9 @@
 "use client";
 
-<<<<<<< HEAD
-import { useState } from "react";
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-=======
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
->>>>>>> 25817bb (phone view)
 import Container from "./Container";
 import { capabilityGroups, type CapabilityItem } from "@/data/toolkit";
 import { cn } from "@/lib/utils";
@@ -24,11 +17,6 @@ export default function Skills() {
     groupTitle: capabilityGroups[0].title,
     item: firstItem,
   });
-<<<<<<< HEAD
-  const shouldReduceMotion = useReducedMotion();
-
-=======
-
   // Mobile interactive state
   const [mobileGroupIdx, setMobileGroupIdx] = useState(0);
   const [mobileDirection, setMobileDirection] = useState(1);
@@ -70,28 +58,18 @@ export default function Skills() {
       }
     }
   };
-
->>>>>>> 25817bb (phone view)
   return (
     <section
       id="capabilities"
       className="border-b border-border bg-ivory py-12 text-charcoal sm:py-16 lg:py-20"
     >
       <Container>
-<<<<<<< HEAD
-        <div className="grid grid-cols-1 gap-4 border-b border-border pb-8 lg:grid-cols-12 lg:items-end">
-=======
         <div className="grid grid-cols-1 gap-4 border-b border-border pb-6 lg:grid-cols-12 lg:items-end lg:pb-8">
->>>>>>> 25817bb (phone view)
           <div className="lg:col-span-8">
             <p className="text-sm font-medium text-cobalt">
               05 — Technical Capabilities
             </p>
-<<<<<<< HEAD
-            <h2 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-normal leading-[1.06] tracking-[-0.03em] text-charcoal">
-=======
             <h2 className="mt-3 font-display text-[clamp(2.1rem,4.5vw,3.75rem)] font-normal leading-[1.06] tracking-[-0.03em] text-charcoal">
->>>>>>> 25817bb (phone view)
               Tools are important.{" "}
               <span className="font-medium text-cobalt">
                 What you build with them matters more.
@@ -100,24 +78,16 @@ export default function Skills() {
           </div>
           <div className="lg:col-span-4 lg:text-right">
             <p className="text-[15px] text-charcoal/75">
-<<<<<<< HEAD
-              Select any technology to inspect how I apply it
-=======
               <span className="lg:hidden">
                 Swipe groups or tap any tool to inspect usage
               </span>
               <span className="hidden lg:inline">
                 Select any technology to inspect how I apply it
               </span>
->>>>>>> 25817bb (phone view)
             </p>
           </div>
         </div>
 
-<<<<<<< HEAD
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Open Editorial Typographic Index — Zero Pill Badges */}
-=======
         {/* Mobile / Tablet: Animated Category Switcher + Inline Expandable Tech Drawers */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -353,7 +323,6 @@ export default function Skills() {
 
         {/* Desktop: Open Editorial Typographic Index + Sticky Detail Column */}
         <div className="mt-10 hidden grid-cols-1 gap-12 lg:grid lg:grid-cols-12 lg:gap-14">
->>>>>>> 25817bb (phone view)
           <div className="divide-y divide-border lg:col-span-8">
             {capabilityGroups.map((group) => (
               <div
@@ -414,10 +383,6 @@ export default function Skills() {
             ))}
           </div>
 
-<<<<<<< HEAD
-          {/* Open Editorial Detail Column */}
-=======
->>>>>>> 25817bb (phone view)
           <aside className="lg:col-span-4">
             <div className="sticky top-28 border-t-2 border-cobalt bg-beige p-6 sm:p-8">
               <p className="text-sm font-medium text-warm-grey">

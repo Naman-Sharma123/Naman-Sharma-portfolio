@@ -1,22 +1,14 @@
 "use client";
 
-<<<<<<< HEAD
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
-=======
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
->>>>>>> 25817bb (phone view)
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Container from "./Container";
 import EmphasizeMetrics from "./EmphasizeMetrics";
 import { experience } from "@/data/experience";
-<<<<<<< HEAD
-=======
 import { cn } from "@/lib/utils";
->>>>>>> 25817bb (phone view)
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,12 +19,6 @@ export default function Experience() {
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const shouldReduceMotion = useReducedMotion();
 
-<<<<<<< HEAD
-  useEffect(() => {
-    if (shouldReduceMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-=======
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -61,7 +47,6 @@ export default function Experience() {
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
->>>>>>> 25817bb (phone view)
       if (progressLineRef.current && timelineWrapRef.current) {
         gsap.fromTo(
           progressLineRef.current,
@@ -98,13 +83,6 @@ export default function Experience() {
           }
         );
       });
-<<<<<<< HEAD
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [shouldReduceMotion]);
-
-=======
     });
 
     return () => mm.revert();
@@ -112,8 +90,6 @@ export default function Experience() {
 
   const activeJob = experience[activeIndex];
   const progressPercent = ((activeIndex + 1) / experience.length) * 100;
-
->>>>>>> 25817bb (phone view)
   return (
     <section
       id="experience"
@@ -138,9 +114,6 @@ export default function Experience() {
           </div>
         </div>
 
-<<<<<<< HEAD
-        <div ref={timelineWrapRef} className="relative mt-8 pl-6 sm:pl-10">
-=======
         {/* Mobile / Tablet: Swipeable Experience Card + Cobalt Progress Follower */}
         <div className="mt-7 lg:hidden">
           <div className="overflow-hidden">
@@ -295,7 +268,6 @@ export default function Experience() {
           ref={timelineWrapRef}
           className="relative mt-8 hidden pl-6 sm:pl-10 lg:block"
         >
->>>>>>> 25817bb (phone view)
           <div
             aria-hidden="true"
             className="absolute bottom-0 left-[7px] top-2 w-[1px] bg-border sm:left-[11px]"
