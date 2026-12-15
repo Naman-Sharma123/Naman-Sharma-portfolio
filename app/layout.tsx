@@ -10,27 +10,28 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#F7F6F2",
 };
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: "Naman Sharma | Full Stack Developer",
+  title: "Naman Sharma — Software Developer",
   description:
-    "Naman Sharma is a full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
+    "Naman Sharma is a Software Developer at Acolyte Living building production-ready web applications, full-stack systems, and interactive digital experiences.",
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
-    title: "Naman Sharma | Full Stack Developer",
+    title: "Naman Sharma — Software Developer",
     description:
-      "Full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
+      "Production-ready web applications, full-stack systems, and interactive digital experiences.",
     ...(siteUrl ? { url: siteUrl } : {}),
-    siteName: "Naman Sharma",
+    siteName: "Naman Sharma — The Engineer's Journal",
     type: "website",
   },
   twitter: {
-    card: "summary",
-    title: "Naman Sharma | Full Stack Developer",
+    card: "summary_large_image",
+    title: "Naman Sharma — Software Developer",
     description:
-      "Full stack developer building production web apps with React, Next.js, Node.js and PostgreSQL.",
+      "Production-ready web applications, full-stack systems, and interactive digital experiences.",
   },
   robots: {
     index: true,
@@ -45,16 +46,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-ivory text-charcoal antialiased">
         <CursorDot />
-
         <Navbar />
-
-        <main>{children}</main>
-
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>
   );
 }
-

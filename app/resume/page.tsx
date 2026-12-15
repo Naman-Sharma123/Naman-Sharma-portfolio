@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Download } from "lucide-react";
 import Container from "@/components/Container";
 import { site } from "@/data/site";
 import { experience } from "@/data/experience";
@@ -10,83 +11,157 @@ import { toolkitGroups } from "@/data/toolkit";
 
 export const metadata: Metadata = {
   title: "Resume | Naman Sharma",
-  description: "Resume of Naman Sharma, Full Stack Developer.",
+  description: "Resume of Naman Sharma, Software Developer at Acolyte Living.",
 };
 
 export default function ResumePage() {
-  const resumeExists = existsSync(path.join(process.cwd(), "public", "Naman's-Resume.pdf"));
-  if (!resumeExists) console.error("Resume PDF missing: public/Naman's-Resume.pdf");
+  const resumeExists = existsSync(
+    path.join(process.cwd(), "public", "Naman's-Resume.pdf")
+  );
 
   return (
-    <Container className="resume-page pb-24 pt-32 sm:pt-40">
-      <header className="mb-12 border-b border-line pb-8">
-        <p className="section-label">Resume / 2026</p>
-        <h1 className="section-title">Naman Sharma</h1>
-        <p className="mt-3 text-gold">Full Stack Developer</p>
-        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-paper/70">
-          <span>{site.email}</span>
-          <span className="text-muted" aria-hidden="true">·</span>
-          <a className="underline" href={site.github}>GitHub</a>
-          <span className="text-muted" aria-hidden="true">·</span>
-          <a className="underline" href={site.linkedin}>LinkedIn</a>
-        </p>
-      </header>
+    <div className="bg-ivory pb-16 pt-[96px] text-charcoal sm:pb-20 sm:pt-[112px]">
+      <Container className="resume-page">
+        <header className="mb-10 border-b border-border pb-8">
+          <p className="section-kicker">Resume / 2026</p>
+          <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.03em] text-charcoal sm:text-5xl">
+            {site.name}
+          </h1>
+          <p className="mt-2 font-medium text-cobalt">
+            {site.role} · {site.company} ({site.employmentNote})
+          </p>
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-warm-grey">
+            <span>{site.email}</span>
+            <span aria-hidden="true">·</span>
+            <a
+              className="text-charcoal underline decoration-border underline-offset-4 hover:text-cobalt"
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              className="text-charcoal underline decoration-border underline-offset-4 hover:text-cobalt"
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </p>
+        </header>
 
-      <ResumeSection title="Summary">
-        <p>I build production web applications with React, Next.js, Node.js and PostgreSQL. At Acolyte Living, I work directly with clients and have contributed across 8+ projects. My work includes a launch site with 1,000+ registrations on day one and an AMP for Email system capable of 20,000 emails per minute. I graduated in Computer Science in 2026 and am looking for a full-time Software Developer or Full Stack role.</p>
-      </ResumeSection>
+        <ResumeSection title="Summary">
+          <p>{site.description}</p>
+        </ResumeSection>
 
-      <ResumeSection title="Experience">
-        {experience.map((job) => (
-          <article key={job.company} className="mb-6">
-            <h3 className="font-display text-xl">{job.role} · {job.company}</h3>
-            <p className="resume-date">{job.period}</p>
-            <ul className="mt-3 list-disc space-y-2 pl-5">
-              {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-            </ul>
-          </article>
-        ))}
-      </ResumeSection>
+        <ResumeSection title="Experience">
+          {experience.map((job) => (
+            <article key={`${job.company}-${job.role}`} className="mb-7 last:mb-0">
+              <h3 className="font-display text-lg font-medium text-charcoal">
+                {job.role} · {job.company}
+              </h3>
+              <p className="mt-0.5 font-mono text-xs uppercase tracking-wider text-cobalt">
+                {job.period}
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-charcoal/85">
+                {job.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </ResumeSection>
 
-      <ResumeSection title="Projects">
-        {projects.map((project) => (
-          <article key={project.slug} className="mb-5">
-            <h3 className="font-display text-lg">{project.name} · {project.category}</h3>
-            <p>{project.description} {project.result}</p>
-            {project.technologies.length > 0 && <p className="resume-date">{project.technologies.join(" · ")}</p>}
-          </article>
-        ))}
-      </ResumeSection>
+        <ResumeSection title="Projects">
+          {projects.map((project) => (
+            <article key={project.slug} className="mb-6 last:mb-0">
+              <h3 className="font-display text-lg font-medium text-charcoal">
+                {project.name} · {project.category}
+              </h3>
+              <p className="mt-1 text-charcoal/85">
+                {project.description}{" "}
+                <span className="font-medium text-cobalt">{project.result}</span>
+              </p>
+              <p className="mt-1 font-mono text-xs text-warm-grey">
+                {project.technologies.join(" · ")}
+              </p>
+            </article>
+          ))}
+        </ResumeSection>
 
-      <ResumeSection title="Technical Skills">
-        <div className="space-y-2">
-          {toolkitGroups.map((group) => <p key={group.title}><strong className="text-paper">{group.title}: </strong>{group.tools.join(", ")}</p>)}
+        <ResumeSection title="Technical Skills">
+          <div className="space-y-2">
+            {toolkitGroups.map((group) => (
+              <p key={group.title}>
+                <strong className="font-medium text-charcoal">
+                  {group.title}:{" "}
+                </strong>
+                <span className="text-charcoal/85">{group.tools.join(", ")}</span>
+              </p>
+            ))}
+          </div>
+        </ResumeSection>
+
+        <ResumeSection title="Education">
+          <p className="font-display text-lg font-medium text-charcoal">
+            SRM Institute of Science and Technology
+          </p>
+          <p className="text-charcoal/85">
+            B.Tech in Computer Science Engineering, 2022 - 2026
+          </p>
+        </ResumeSection>
+
+        <ResumeSection title="Certifications">
+          <ul className="list-disc space-y-1.5 pl-5 text-charcoal/85">
+            <li>Full Stack Web Development, Udemy</li>
+            <li>Database Management System, NPTEL</li>
+          </ul>
+        </ResumeSection>
+
+        <div className="mt-10 print:hidden">
+          {resumeExists ? (
+            <a
+              href={site.resumeHref}
+              download="Naman's-Resume.pdf"
+              className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-cobalt px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cobalt-hover"
+            >
+              <Download size={16} />
+              Download Resume (PDF)
+            </a>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled
+                className="inline-flex min-h-12 items-center rounded-sm bg-beige px-6 text-sm font-medium text-warm-grey"
+              >
+                Download Resume
+              </button>
+              <p className="mt-2 text-sm text-warm-grey">
+                Resume PDF is currently unavailable.
+              </p>
+            </>
+          )}
         </div>
-      </ResumeSection>
-
-      <ResumeSection title="Education">
-        <p className="font-display text-lg">SRM Institute of Science and Technology</p>
-        <p>B.Tech in Computer Science Engineering, 2022 - 2026</p>
-      </ResumeSection>
-
-      <ResumeSection title="Certifications">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Full Stack Web Development, Udemy</li>
-          <li>Database Management System, NPTEL</li>
-        </ul>
-      </ResumeSection>
-
-      <div className="mt-10">
-        {resumeExists ? (
-          <a href={site.resumeHref} download="Naman's-Resume.pdf" className="inline-flex min-h-12 items-center bg-gold px-6 font-medium text-ink transition-colors hover:bg-gold-soft focus-visible:outline">Download Resume</a>
-        ) : (
-          <><button type="button" disabled className="inline-flex min-h-12 items-center bg-line px-6 font-medium text-muted">Download Resume</button><p className="mt-2 text-sm text-muted">Resume PDF is currently unavailable.</p></>
-        )}
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }
 
-function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="grid gap-3 border-b border-line py-7 text-sm leading-relaxed text-paper/75 sm:grid-cols-[190px_1fr] sm:gap-8"><h2 className="font-display text-xl text-paper">{title}</h2><div>{children}</div></section>;
+function ResumeSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="grid gap-3 border-b border-border py-7 text-sm leading-relaxed text-warm-grey sm:grid-cols-[200px_1fr] sm:gap-8">
+      <h2 className="font-display text-lg font-medium text-charcoal">{title}</h2>
+      <div>{children}</div>
+    </section>
+  );
 }

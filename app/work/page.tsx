@@ -6,27 +6,33 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Work | Naman Sharma",
   description:
-    "Selected production applications and platforms built by Naman Sharma.",
+    "Selected production applications, platforms, and systems built by Naman Sharma.",
 };
 
 export default function WorkPage() {
   return (
-    <div className="pt-[105px] sm:pt-[115px] pb-16 sm:pb-20">
+    <div className="bg-ivory pb-14 pt-[96px] text-charcoal sm:pb-16 sm:pt-[112px]">
       <Container>
-        <h1 className="font-display font-medium tracking-[-0.02em] text-[11vw] sm:text-[7vw] lg:text-[4vw] leading-[1.02] mb-4">
-          Selected Work
+        <p className="section-kicker mb-3">Archive / 01—0{projects.length}</p>
+        <h1 className="font-display text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-charcoal sm:text-5xl lg:text-6xl">
+          Selected Work.{" "}
+          <span className="text-cobalt">Real engineering.</span>
         </h1>
-        <p className="max-w-[52ch] text-[16px] text-paper/55 leading-relaxed">
-          Two projects: HIM, a full stack e-commerce website, and Skye Careers.
+        <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-warm-grey">
+          Flagship full-stack builds and interactive systems—from e-commerce and
+          job aggregation pipelines to algorithm visualization.
         </p>
       </Container>
 
-      <Container className="mt-10 sm:mt-12">
+      <Container className="mt-6 sm:mt-8">
         {projects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} reverse={i % 2 === 1} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            reverse={i % 2 === 1}
+          />
         ))}
       </Container>
     </div>
   );
 }
-

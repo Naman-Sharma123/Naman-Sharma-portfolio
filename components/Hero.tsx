@@ -1,290 +1,279 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Download } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Container from "./Container";
-import { staggerContainer, revealUp, fadeIn } from "@/lib/motion";
+import MagneticButton from "./MagneticButton";
+import { GithubMark, LinkedinMark } from "./icons";
 import { site } from "@/data/site";
+import { cn } from "@/lib/utils";
 
-const LINES = ["Full Stack", "Developer."];
+gsap.registerPlugin(ScrollTrigger);
 
-/* Shown next to the "Open to work" badge. Edit freely. */
-const OPEN_NOTE = "Available for new opportunities";
-
-function RevealLines({ lines, className }: { lines: string[]; className: string }) {
-  return (
-    <span aria-hidden className={className}>
-      {lines.map((line) => (
-        <span key={line} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-          <motion.span variants={revealUp} className="block">
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
+const flagshipPreviews = [
+  {
+    slug: "him",
+    number: "01",
+    name: "HIM World",
+    metric: "1,000+ registrations in 24h",
+    caption: "HIM World — Interactive fashion-commerce launch experience",
+    href: "/work/him",
+    primaryImage: "/projects/Him/him-homepage.webp",
+    primaryAlt: "HIM World live e-commerce storefront",
+    secondaryImage: "/projects/Him/him-characterpage.webp",
+    secondaryAlt: "HIM World interactive mannequin showcase",
+  },
+  {
+    slug: "skye-careers",
+    number: "02",
+    name: "Skye Careers",
+    metric: "~20,000 jobs indexed",
+    caption: "Skye Careers — Job discovery & multi-source aggregation platform",
+    href: "/work/skye-careers",
+    primaryImage: "/projects/Skye/skye-homepage.png",
+    primaryAlt: "Skye Careers live job discovery platform homepage",
+    secondaryImage: "/projects/Skye/skye-jobs.png",
+    secondaryAlt: "Skye Careers jobs search and listings view",
+  },
+] as const;
 
 export default function Hero() {
-  /* ---------- moon + wire ---------- */
   const sectionRef = useRef<HTMLElement>(null);
-  const slotRef = useRef<HTMLDivElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
-  // drag offset of the moon from its resting spot
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  // resting centre of the moon, relative to the section
-  const cx = useMotionValue(0);
-  const cy = useMotionValue(0);
-  // where the wire is fixed at the top (above the moon on desktop, top-right corner on phones)
-  const anchorX = useMotionValue(0);
-
-  const [bounds, setBounds] = useState({ left: 0, right: 0, top: 0, bottom: 0 });
-  const [dragging, setDragging] = useState(false);
-  const [touched, setTouched] = useState(false);
-
-  const measure = useCallback(() => {
-    const s = sectionRef.current;
-    const m = slotRef.current;
-    if (!s || !m) return;
-    const sr = s.getBoundingClientRect();
-    const mr = m.getBoundingClientRect();
-    const r = mr.width / 2;
-    const px = mr.left - sr.left + r;
-    const py = mr.top - sr.top + r;
-    cx.set(px);
-    cy.set(py);
-    anchorX.set(window.innerWidth < 1024 ? Math.max(px, sr.width - 16) : px);
-    setBounds({
-      left: -(px - r - 8),
-      right: Math.max(0, sr.width - px - r - 8),
-      top: -(py - r - 8),
-      bottom: sr.height - py - r - 8,
-    });
-  }, [cx, cy, anchorX]);
+  const activeProject = flagshipPreviews[activeIndex];
 
   useEffect(() => {
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (sectionRef.current) ro.observe(sectionRef.current);
-    window.addEventListener("resize", measure);
-    document.fonts?.ready.then(measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [measure]);
+    if (shouldReduceMotion || !sectionRef.current || !visualRef.current) return;
 
-  // The wire: anchored at the top of the page, ends at the moon's centre.
-  // It goes slack (bows sideways) when the moon is close / above rest,
-  // and pulls taut and straight when stretched.
-  const wire = useTransform([x, y, anchorX, cx, cy], ([dx, dy, ax, rx, ry]: number[]) => {
-    const ay = 0;
-    const ex = rx + dx;
-    const ey = ry + dy;
-    const len = Math.hypot(ex - ax, ey - ay) || 1;
-    const rest = Math.hypot(rx - ax, ry - ay);
-    const stretch = len - rest;
-    const bow =
-      stretch >= 0
-        ? Math.max(0, 14 - stretch * 0.1)
-        : Math.min(140, 14 - stretch * 0.5);
-    const nx = -(ey - ay) / len;
-    const ny = (ex - ax) / len;
-    const mx = (ax + ex) / 2 + nx * bow;
-    const my = (ay + ey) / 2 + ny * bow;
-    return `M${ax} ${ay} Q${mx} ${my} ${ex} ${ey}`;
-  });
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      if (!visualRef.current || !sectionRef.current) return;
+      gsap.to(visualRef.current, {
+        y: -16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    });
 
-  const release = () => {
-    setDragging(false);
-    const spring = { type: "spring" as const, stiffness: 130, damping: 6, mass: 1 };
-    animate(x, 0, spring);
-    animate(y, 0, spring);
-  };
-
-  const goToWork = () =>
-    document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" });
+    return () => mm.revert();
+  }, [shouldReduceMotion]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
+      className="border-b border-border bg-ivory pb-10 pt-[88px] text-charcoal sm:pb-14 sm:pt-[104px] lg:pb-16"
     >
-      {/* ambient glow + faint grid (quiet background so the moon owns the page) */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(600px circle at 78% 55%, rgba(201,169,106,0.14), transparent 65%), linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 96px 100%",
-        }}
-      />
-
-      {/* the wire (sits behind the text and the moon) */}
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-[5] h-full w-full text-white/45"
-      >
-        <motion.path
-          d={wire}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <Container className="relative z-10 flex flex-1 flex-col pb-5 pt-[76px] sm:pb-8 sm:pt-[84px] lg:pb-10 lg:pt-[88px]">
-        <div
-          className="
-            flex flex-1 flex-col gap-7
-            lg:grid lg:grid-cols-[1.5fr_1fr] lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-8 lg:gap-y-8
-          "
-        >
-          {/* Open-to-work badge + heading */}
-          <div className="order-1 flex flex-col items-start gap-5 sm:gap-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:self-end">
-            {/* <motion.a
-              href="#contact"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="
-                group inline-flex items-center gap-3 rounded-full
-                border border-emerald-400/40 bg-emerald-400/10 py-2 pl-3.5 pr-4
-                text-[14px] backdrop-blur sm:text-sm
-                shadow-[0_0_32px_rgba(52,211,153,0.22)]
-                transition-colors hover:border-emerald-300/70 hover:bg-emerald-400/15
-              "
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
-              <span className="font-medium text-emerald-200">Open to work</span>
-              <span className="hidden text-paper/60 sm:inline">{OPEN_NOTE}</span>
-              <ArrowUpRight
-                size={14}
-                className="text-emerald-200/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </motion.a> */}
-
-            <motion.h1
-              variants={staggerContainer(0.08, 0.12)}
-              initial="hidden"
-              animate="visible"
-              aria-label="Full Stack Developer."
-              className="
-                font-display font-medium leading-[0.93] tracking-[-0.055em]
-                text-[18vw] sm:text-[13vw] md:text-[11vw] lg:text-[9.2vw]
-              "
-            >
-              <RevealLines lines={LINES} className="block" />
-            </motion.h1>
-          </div>
-
-          {/* Moon slot: this is where the moon rests */}
-          <div className="order-3 flex flex-1 items-center justify-end pr-1 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-center lg:pr-0">
-            <div className="flex flex-col items-center gap-3">
-              <div
-                ref={slotRef}
-                className="relative z-20 h-[168px] w-[168px] sm:h-[190px] sm:w-[190px] lg:h-[210px] lg:w-[210px]"
-              >
-                {/* slowly turning dashed ring */}
-                <motion.span
-                  aria-hidden
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-                  className="pointer-events-none absolute -inset-[10px] rounded-full border-[1.5px] border-dashed border-white/35"
-                />
-
-                <motion.button
-                  type="button"
-                  drag
-                  dragConstraints={bounds}
-                  dragElastic={0.22}
-                  dragMomentum={false}
-                  style={{ x, y }}
-                  onDragStart={() => {
-                    setDragging(true);
-                    setTouched(true);
-                  }}
-                  onDragEnd={release}
-                  onTap={goToWork}
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                  data-cursor-hover
-                  aria-label="View projects"
-                  className="
-                    absolute inset-0 touch-none select-none overflow-hidden rounded-full
-                    bg-gold text-[#171717]
-                    shadow-[0_0_80px_rgba(201,169,106,0.35),inset_-14px_-18px_36px_rgba(0,0,0,0.28)]
-                    cursor-grab active:cursor-grabbing
-                  "
-                >
-                  {/* lit edge */}
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_30%_26%,rgba(255,255,255,0.45),transparent_55%)]"
-                  />
-                  {/* craters */}
-                  <span aria-hidden className="absolute left-[62%] top-[18%] h-[17%] w-[17%] rounded-full bg-black/10 shadow-[inset_2px_2px_4px_rgba(0,0,0,0.18)]" />
-                  <span aria-hidden className="absolute left-[16%] top-[56%] h-[22%] w-[22%] rounded-full bg-black/10 shadow-[inset_2px_2px_4px_rgba(0,0,0,0.18)]" />
-                  <span aria-hidden className="absolute left-[58%] top-[68%] h-[11%] w-[11%] rounded-full bg-black/10 shadow-[inset_1px_1px_3px_rgba(0,0,0,0.18)]" />
-                  {/* label */}
-                  <span className="relative z-10 flex h-full w-full items-center justify-center gap-1 text-[13px] font-medium sm:text-[14px] lg:text-[15px]">
-                    View Projects
-                    <ArrowUpRight size={15} />
-                  </span>
-                </motion.button>
-              </div>
-
-              <motion.span
-                aria-hidden
-                animate={{ opacity: touched || dragging ? 0 : 1 }}
-                className="text-[11px] tracking-wide text-white/45"
-              >
-                Pull it. It springs back.
-              </motion.span>
-            </div>
-          </div>
-
-          {/* Info block */}
+      <Container>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* LEFT COLUMN: Sticky intro block glides down on scroll */}
           <motion.div
-            variants={fadeIn}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="order-2 flex flex-col gap-6 lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:sticky lg:top-[104px] lg:col-span-4 lg:self-start"
           >
-            <p className="max-w-[80%] text-[19px] leading-snug text-paper/70 sm:max-w-[46ch] sm:text-lg sm:leading-relaxed">
-              {site.tagline}
+            <div className="border-b border-border pb-6">
+              <p className="font-display text-lg font-medium text-charcoal">
+                {site.name}
+              </p>
+              <p className="mt-1 text-[15px] text-charcoal/80">
+                {site.role} at{" "}
+                <span className="font-medium text-charcoal">
+                  {site.company}
+                </span>
+              </p>
+              <p className="mt-1 text-sm text-warm-grey">
+                {site.employmentNote} · {site.location}
+              </p>
+            </div>
+
+            <p className="mt-6 text-[16px] leading-[1.65] text-charcoal/90">
+              {site.heroSupporting}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/resume"
-                className="rounded-full bg-paper px-7 py-3.5 text-[15px] font-medium sm:px-6 sm:py-3 sm:text-sm text-[#171717] transition-colors hover:bg-gold"
-              >
-                Resume
-              </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <MagneticButton>
+                <a
+                  href="#work"
+                  className="inline-flex min-h-11 items-center gap-2 bg-cobalt px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-cobalt-hover"
+                >
+                  Explore My Work
+                  <ArrowUpRight size={16} />
+                </a>
+              </MagneticButton>
+
+              <MagneticButton>
+                <a
+                  href={site.resumeHref}
+                  download="Naman's-Resume.pdf"
+                  className="inline-flex min-h-11 items-center gap-2 border border-charcoal/25 px-4 py-2.5 text-[15px] font-medium text-charcoal transition-colors hover:border-cobalt hover:text-cobalt"
+                >
+                  Resume
+                  <Download size={15} />
+                </a>
+              </MagneticButton>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-5 text-[14px] font-medium text-charcoal/80">
               <a
                 href="#contact"
-                className="rounded-full border border-white/25 px-7 py-3.5 text-[15px] font-medium sm:px-6 sm:py-3 sm:text-sm transition-colors hover:border-gold hover:text-gold"
+                className="underline decoration-border underline-offset-4 transition-colors hover:text-cobalt hover:decoration-cobalt"
               >
                 Contact
               </a>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-cobalt"
+              >
+                <GithubMark size={15} />
+                GitHub
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-cobalt"
+              >
+                <LinkedinMark size={15} />
+                LinkedIn
+              </a>
             </div>
           </motion.div>
+
+          {/* RIGHT COLUMN: Headline + Visual + Flagship selector directly underneath */}
+          <div className="flex flex-col lg:col-span-8">
+            <motion.h1
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="font-display text-[clamp(2.4rem,5.4vw,4.5rem)] font-normal leading-[1.06] tracking-[-0.03em] text-charcoal"
+            >
+              Imagining what&apos;s{" "}
+              <span className="font-medium text-cobalt">possible.</span>
+              <br />
+              Engineering what{" "}
+              <span className="font-medium text-cobalt">matters.</span>
+            </motion.h1>
+
+            <motion.div
+              ref={visualRef}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.18,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-8 lg:mt-10"
+            >
+              <Link
+                href={activeProject.href}
+                data-cursor-label={`View ${activeProject.name}`}
+                className="group block bg-beige p-4 transition-colors hover:bg-beige/80 sm:p-5"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeProject.slug}
+                    initial={shouldReduceMotion ? false : { opacity: 0.4 }}
+                    animate={{ opacity: 1 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0.4 }}
+                    transition={{ duration: 0.25 }}
+                    className="grid grid-cols-1 gap-4 sm:grid-cols-12"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-ivory sm:col-span-8">
+                      <Image
+                        src={activeProject.primaryImage}
+                        alt={activeProject.primaryAlt}
+                        fill
+                        priority
+                        quality={95}
+                        sizes="(max-width: 1024px) 100vw, 52vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="relative hidden aspect-[4/5] overflow-hidden bg-ivory sm:col-span-4 sm:block">
+                      <Image
+                        src={activeProject.secondaryImage}
+                        alt={activeProject.secondaryAlt}
+                        fill
+                        priority
+                        quality={95}
+                        sizes="26vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 pt-1">
+                  <p className="text-[15px] font-medium text-charcoal">
+                    {activeProject.caption}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-cobalt">
+                    Read case study
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
+
+            {/* Flagship work selector directly under the image — switches preview on hover */}
+            <div className="mt-5 grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-2 sm:gap-8">
+              {flagshipPreviews.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={item.href}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onFocus={() => setActiveIndex(idx)}
+                    className={cn(
+                      "group flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b-2 pb-2.5 text-[15px] transition-colors",
+                      isActive
+                        ? "border-cobalt font-medium text-cobalt"
+                        : "border-transparent text-charcoal hover:text-cobalt"
+                    )}
+                  >
+                    <span>
+                      {item.number} — {item.name}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-sm transition-colors",
+                        isActive
+                          ? "text-cobalt"
+                          : "text-warm-grey group-hover:text-cobalt"
+                      )}
+                    >
+                      {item.metric}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </Container>
     </section>
