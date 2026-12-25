@@ -239,27 +239,3 @@ export const capabilityGroups: CapabilityGroup[] = [
     ],
   },
 ];
-
-// Keep compatibility for /resume page
-export const toolkitGroups = [
-  {
-    title: "Frontend",
-    tools: ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion"],
-  },
-  {
-    title: "Backend & APIs",
-    tools: ["Node.js", "Express.js", "REST APIs", "Web Scraping", "Razorpay"],
-  },
-  {
-    title: "Databases",
-    tools: ["PostgreSQL", "MySQL", "Prisma", "MongoDB", "SQLite"],
-  },
-  {
-    title: "CMS, Testing & Ops",
-    tools: ["Sanity CMS", "Server Hosting", "Git/GitHub", "Docker", "AWS", "Jest", "Postman", "Figma"],
-  },
-  {
-    title: "AI & Emerging Tech",
-    tools: ["Resume/JD Analysis", "LLM Integrations", "RAG Exploration", "AI-Assisted Development"],
-  },
-];
