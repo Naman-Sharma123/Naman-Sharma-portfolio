@@ -23,43 +23,36 @@ export const impactMetrics: ImpactMetric[] = [
     value: "8+",
     numericValue: 8,
     suffix: "+",
-    label: "Client projects shipped",
-    context: "Production websites, CRM integrations, and internal tools delivered at Acolyte Living.",
+    label: "Projects shipped",
+    context: "Client websites, platforms, and internal tools brought to life.",
   },
   {
-    value: "1,000+",
-    numericValue: 1000,
+    value: "20,000+",
+    numericValue: 20000,
     suffix: "+",
-    label: "Registrations in 24 hours",
-    context: "Day-one launch sign-ups driven by the HIM World interactive questionnaire experience.",
+    label: "Properties connected",
+    context: "Dynamic property data integrated into Acolyte Living.",
   },
   {
     value: "~20,000",
     numericValue: 20000,
     prefix: "~",
-    label: "Jobs collected in dev run",
-    context: "Automated multi-source scraping and URL resolution pipeline built for Skye Careers.",
+    label: "Jobs collected",
+    context: "Gathered in one Skye Careers development run.",
+  },
+  {
+    value: "10+",
+    numericValue: 10,
+    suffix: "+",
+    label: "Scrapers built",
+    context: "Automated data collection, including authenticated workflows.",
   },
   {
     value: "30%",
     numericValue: 30,
     suffix: "%",
-    label: "Faster dashboard load time",
-    context: "Frontend performance optimization across REST-driven React views for 50+ users.",
-  },
-  {
-    value: "67%",
-    numericValue: 67,
-    suffix: "%",
-    label: "Less CMS workload",
-    context: "Reusable Sanity CMS schemas for property and review pages without developer intervention.",
-  },
-  {
-    value: "20,000",
-    numericValue: 20000,
-    suffix: "/min",
-    label: "Emails per minute capability",
-    context: "High-throughput interactive AMP for Email pipeline engineered for client campaigns.",
+    label: "Faster dashboard",
+    context: "Frontend state and REST API optimization for 50+ users at NeuroNexus.",
   },
 ];
 
@@ -70,11 +63,11 @@ export const experience: ExperienceEntry[] = [
     period: "Nov 2026 - Present",
     type: "Full-Time",
     summary:
-      "Transitioned to full-time Software Developer focusing on backend architecture, server deployments, large-scale web scraping, and revamping the core Acolyte Living platform end to end.",
+      "Focusing on backend architecture, server deployments, large-scale web scraping, and revamping the core Acolyte Living platform.",
     bullets: [
-      "Revamped the entire Acolyte Living platform across frontend, backend, and database layers, seamlessly integrating 20,000+ property records with dynamic data flows across property listings, CRM, and operational systems.",
-      "Owned backend engineering and server-side operations, managing production deployments and hosting multiple client and internal projects on servers.",
-      "Built and scaled 10+ production web scrapers, including automated pipelines that handle authenticated login and sign-in workflows.",
+      "Revamped the platform across frontend, backend, and database layers, integrating dynamic data for 20,000+ properties.",
+      "Built and scaled 10+ production web scrapers, including authenticated workflows.",
+      "Managed server deployments and production hosting for client and internal projects.",
     ],
     technologies: [
       "Node.js",
@@ -93,15 +86,23 @@ export const experience: ExperienceEntry[] = [
     period: "May 2026 - Nov 2026",
     type: "Internship",
     summary:
-      "Worked directly with clients from discovery calls through production launch across 8+ projects, building interactive frontends, CRM pipelines, and email infrastructure.",
+      "Worked across client websites, CRM workflows, and interactive launch features from requirements through deployment.",
     bullets: [
-      "Engineered a 50+ question conditional questionnaire with interactive UI animations that drove 1,000+ launch registrations at a 50% completion rate.",
-      "Integrated lead-capture workflows with CRM modules (1,200+ leads captured) and rebuilt static offers into a CRM-backed dynamic module.",
-      "Developed an interactive AMP for Email system capable of sending 20,000 emails per minute.",
-      "Designed reusable Sanity CMS schemas for property and review pages, cutting content management workload by 67%.",
+      "Built a 50+ question conditional questionnaire for HIM’s launch, which received 1,000+ registrations within 24 hours.",
+      "Integrated lead-capture and CRM workflows and built dynamic features for client projects.",
+      "Contributed to Sanity CMS schemas and content migration workflows for property and review pages.",
       "Debugged production REST APIs and wrote unit and API tests with Jest and Postman.",
     ],
-    technologies: ["React.js", "Next.js", "Node.js", "PostgreSQL", "Sanity CMS", "GSAP", "Jest", "Postman"],
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Sanity CMS",
+      "GSAP",
+      "Jest",
+      "Postman",
+    ],
   },
   {
     company: "NeuroNexus Innovations",
@@ -119,6 +120,8 @@ export const experience: ExperienceEntry[] = [
 ];
 
 export const experienceHighlights = impactMetrics.slice(0, 4).map((m) => ({
-  value: m.prefix ? `${m.prefix}${m.numericValue?.toLocaleString()}` : `${m.numericValue?.toLocaleString()}${m.suffix ?? ""}`,
+  value: m.prefix
+    ? `${m.prefix}${m.numericValue?.toLocaleString()}`
+    : `${m.numericValue?.toLocaleString()}${m.suffix ?? ""}`,
   label: m.label,
 }));

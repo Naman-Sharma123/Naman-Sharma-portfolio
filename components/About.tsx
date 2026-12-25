@@ -56,7 +56,7 @@ export default function About() {
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="text-[16px] leading-relaxed text-paper/65">
-                  I built a launch site that collected 1,000+ registrations on day one and an AMP for Email system that can send 20,000 emails per minute. I graduated in Computer Science in 2026 and am looking for a full-time developer role.
+                  I built HIM&apos;s launch questionnaire (1,000+ registrations in 24 hours) and integrated 20,000+ property records at Acolyte Living. I graduated in Computer Science in 2026 and work across the full stack.
                 </p>
               </Reveal>
             </div>
