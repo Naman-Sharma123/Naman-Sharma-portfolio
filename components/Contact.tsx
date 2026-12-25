@@ -1,10 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Download, Mail } from "lucide-react";
 import Container from "./Container";
-import MagneticButton from "./MagneticButton";
-import { GithubMark, LinkedinMark } from "./icons";
+import ResumeContactDeck from "./ResumeContactDeck";
 import { site } from "@/data/site";
 
 export default function Contact() {
@@ -13,96 +11,57 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-ivory py-14 text-charcoal sm:py-20 lg:py-24"
+      className="kb-deck-bg border-t border-[rgba(14,16,17,0.1)] py-16 sm:py-20 lg:py-24"
     >
       <Container>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between lg:col-span-6"
           >
-            <p className="text-sm font-medium text-cobalt">06 — Contact</p>
-            <h2 className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.03em] text-charcoal">
-              Have something interesting to{" "}
-              <span className="font-medium text-cobalt">build?</span>
-            </h2>
-            <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.65] text-charcoal/85">
-              I&apos;m always interested in solving meaningful engineering
-              problems and building products that make a difference.
-            </p>
+            <div>
+              <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#007AFF]">
+                06 — Contact
+              </p>
+              <h2 className="kb-display mt-3 text-[clamp(2.3rem,5vw,4rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#0E1011]">
+                Have something interesting to{" "}
+                <span className="font-medium text-[#007AFF]">build?</span>
+              </h2>
+              <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.6] text-[rgba(14,16,17,0.72)]">
+                I&apos;m open to full-stack opportunities, freelance projects,
+                and conversations about building useful products.
+              </p>
+
+              <a
+                href={`mailto:${site.email}`}
+                className="mt-6 inline-flex w-fit items-center gap-1.5 text-[15px] font-medium text-[#007AFF] hover:underline"
+              >
+                <span>Let&apos;s talk →</span>
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <span className="kb-raised-sm rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#0E1011]">
+                {site.role} · {site.company}
+              </span>
+              <span className="kb-raised-sm rounded-full px-3.5 py-1.5 text-[13px] text-[rgba(14,16,17,0.72)]">
+                {site.location}
+              </span>
+            </div>
           </motion.div>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6"
           >
-            <MagneticButton>
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex min-h-12 items-center gap-2 bg-cobalt px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-cobalt-hover"
-              >
-                <Mail size={16} />
-                Get in Touch
-                <ArrowUpRight size={15} />
-              </a>
-            </MagneticButton>
-
-            <a
-              href={site.resumeHref}
-              download={site.resumeFile}
-              className="inline-flex min-h-12 items-center gap-2 border border-charcoal/25 px-5 py-3 text-[15px] font-medium text-charcoal transition-colors hover:border-cobalt hover:text-cobalt"
-            >
-              <Download size={15} />
-              Download Resume
-            </a>
+            <ResumeContactDeck />
           </motion.div>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:mt-12 sm:grid-cols-3 sm:gap-8">
-          <div>
-            <p className="text-sm text-warm-grey">Email</p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-1.5 inline-flex items-center gap-1.5 break-all font-display text-base font-medium text-charcoal underline decoration-border underline-offset-4 transition-colors hover:text-cobalt hover:decoration-cobalt sm:break-normal sm:text-lg"
-            >
-              {site.email}
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-
-          <div>
-            <p className="text-sm text-warm-grey">GitHub</p>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1.5 inline-flex items-center gap-2 font-display text-lg font-medium text-charcoal transition-colors hover:text-cobalt"
-            >
-              <GithubMark size={17} />
-              Naman-Sharma123
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-
-          <div>
-            <p className="text-sm text-warm-grey">LinkedIn</p>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1.5 inline-flex items-center gap-2 font-display text-lg font-medium text-charcoal transition-colors hover:text-cobalt"
-            >
-              <LinkedinMark size={17} />
-              Naman Sharma
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
         </div>
       </Container>
     </section>

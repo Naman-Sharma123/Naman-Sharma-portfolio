@@ -2,6 +2,7 @@ export const HIM_REGISTRATIONS = "1,000+";
 
 export const projectUrls = {
   him: "https://thehim.in/",
+  acolyte: "https://dev.acolyteliving.com/",
   skye: "https://career-puce-one.vercel.app/",
   skyeGithub: "https://github.com/Naman-Sharma123/skye_careers",
 };
@@ -12,11 +13,11 @@ export const site = {
   company: "Acolyte Living",
   employmentNote: "Full-time following internship, November 2026",
   statusLabel: "Software Developer @ Acolyte Living",
-  tagline: "Imagining what's possible. Engineering what matters.",
+  tagline: "I build interactive websites, full-stack products, and the systems that power them.",
   description:
-    "I build production-ready web applications, full-stack systems and interactive digital experiences that solve real problems.",
+    "I build interactive websites, full-stack products, and the systems that power them.",
   heroSupporting:
-    "I build production-ready web applications, scalable systems and digital experiences that turn ideas into working products.",
+    "From launch-ready experiences to scrapers and data pipelines, I like making things work end to end.",
   email: "namansh7022@gmail.com",
   github: "https://github.com/Naman-Sharma123",
   linkedin: "https://www.linkedin.com/in/naman-sharma-09a32924b/",

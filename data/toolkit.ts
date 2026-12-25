@@ -22,30 +22,31 @@ export const capabilityGroups: CapabilityGroup[] = [
         name: "React.js",
         usage: "Modular UI architecture, custom hooks, and optimized state boundaries.",
         project: "NeuroNexus & Acolyte Living",
+        projectSlug: "acolyte-living",
       },
       {
         name: "Next.js",
         usage: "App Router, server components, metadata/SEO, and production deployments.",
-        project: "HIM World & Skye Careers",
-        projectSlug: "him",
+        project: "Skye Careers & HIM World",
+        projectSlug: "skye-careers",
       },
       {
         name: "TypeScript",
         usage: "End-to-end type safety across UI props, API payloads, and data models.",
-        project: "HIM World & Skye Careers",
+        project: "Skye Careers & Acolyte Living",
         projectSlug: "skye-careers",
       },
       {
         name: "JavaScript (ES6+)",
         usage: "Async pipelines, DOM/video frame processing, and browser APIs.",
-        project: "HIM World",
+        project: "HIM World & Visualizer",
         projectSlug: "him",
       },
       {
         name: "Tailwind CSS",
-        usage: "Editorial design tokens, responsive grids, and zero-runtime utility styling.",
-        project: "HIM World & Portfolio",
-        projectSlug: "him",
+        usage: "Responsive layouts, custom design tokens, and utility-first styling.",
+        project: "Skye Careers & Portfolio",
+        projectSlug: "skye-careers",
       },
       {
         name: "Responsive UI",
@@ -57,34 +58,37 @@ export const capabilityGroups: CapabilityGroup[] = [
   {
     number: "02",
     title: "Backend",
-    summary: "RESTful services, authentication, payment flows, and high-throughput workers.",
+    summary: "RESTful services, web scrapers, payment flows, and server operations.",
     items: [
       {
         name: "Node.js",
-        usage: "API servers, scraping workers, URL resolvers, and email dispatch pipelines.",
-        project: "Skye Careers & AMP for Email",
+        usage: "API servers, multi-source scraping workers, URL resolvers, and backend services.",
+        project: "Skye Careers & Acolyte Living",
         projectSlug: "skye-careers",
       },
       {
         name: "Express.js",
         usage: "Structured routing, middleware, CRM webhooks, and backend services.",
         project: "Acolyte Living",
+        projectSlug: "acolyte-living",
+      },
+      {
+        name: "Web Scraping",
+        usage: "10+ production scrapers, including authenticated sign-in and pagination workflows.",
+        project: "Acolyte Living & Skye Careers",
+        projectSlug: "acolyte-living",
       },
       {
         name: "REST APIs",
         usage: "Schema design, third-party integrations, and production debugging.",
         project: "Acolyte Living & NeuroNexus",
+        projectSlug: "acolyte-living",
       },
       {
         name: "Razorpay",
         usage: "End-to-end e-commerce checkout, payment verification, and order status.",
         project: "HIM World",
         projectSlug: "him",
-      },
-      {
-        name: "JWT & Socket.io",
-        usage: "Stateless authentication flows and real-time bidirectional events.",
-        project: "Full-Stack Systems",
       },
     ],
   },
@@ -95,9 +99,9 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "PostgreSQL",
-        usage: "Structured job indexing, daily refresh pipelines, and CRM data storage.",
-        project: "Skye Careers & Acolyte Living",
-        projectSlug: "skye-careers",
+        usage: "20,000+ property records, job indexing, and CRM data storage.",
+        project: "Acolyte Living & Skye Careers",
+        projectSlug: "acolyte-living",
       },
       {
         name: "MySQL",
@@ -124,22 +128,25 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "Sanity CMS",
-        usage: "Reusable schemas for property and review pages—67% less CMS workload.",
+        usage: "Reusable schemas and content migration workflows for property and review pages.",
         project: "Acolyte Living",
+        projectSlug: "acolyte-living",
       },
       {
         name: "CRM Integrations",
-        usage: "Unified lead-capture pipelines (1,200+ leads) and dynamic offer modules.",
+        usage: "Lead-capture pipelines and backend-driven operational modules.",
         project: "Acolyte Living",
+        projectSlug: "acolyte-living",
       },
       {
-        name: "AMP for Email",
-        usage: "Interactive in-inbox experiences backed by a 20,000 emails/min pipeline.",
-        project: "AMP for Email",
+        name: "Server Hosting & Ops",
+        usage: "Managing server deployments and production hosting for client and internal apps.",
+        project: "Acolyte Living",
+        projectSlug: "acolyte-living",
       },
       {
         name: "PostHog & Sharp",
-        usage: "Product analytics tracking and automated server-side image optimization.",
+        usage: "Product analytics tracking and server-side image optimization.",
         project: "HIM World",
         projectSlug: "him",
       },
@@ -153,7 +160,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       {
         name: "GSAP",
         usage: "Scroll-triggered choreography, timeline sequences, and launch motion.",
-        project: "HIM World & Acolyte Living",
+        project: "HIM World & Portfolio",
         projectSlug: "him",
       },
       {
@@ -162,9 +169,9 @@ export const capabilityGroups: CapabilityGroup[] = [
         project: "Portfolio & Client Sites",
       },
       {
-        name: "Three.js / R3F",
-        usage: "Interactive 3D/spatial canvas experiences and hardware-accelerated visuals.",
-        project: "HIM World",
+        name: "Three.js / WebGL",
+        usage: "Interactive 3D/canvas visuals and hardware-accelerated experiences.",
+        project: "HIM World & Portfolio",
         projectSlug: "him",
       },
       {
@@ -181,13 +188,14 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       {
         name: "Git & GitHub Actions",
-        usage: "Version control, PR reviews, and automated CI/CD deployment workflows.",
+        usage: "Version control, PR reviews, and deployment workflows.",
         project: "All Production Projects",
       },
       {
         name: "Jest & Postman",
         usage: "Unit testing, API contract verification, and integration debugging.",
         project: "Acolyte Living",
+        projectSlug: "acolyte-living",
       },
       {
         name: "Performance & SEO",
@@ -196,34 +204,36 @@ export const capabilityGroups: CapabilityGroup[] = [
       },
       {
         name: "Docker & AWS",
-        usage: "Containerized environments and cloud hosting infrastructure.",
-        project: "Production Systems",
+        usage: "Containerized environments and cloud hosting workflows.",
+        project: "Learning & Server Deployments",
       },
     ],
   },
   {
     number: "07",
     title: "AI & Emerging Technologies",
-    summary: "Exploring practical intelligence layers for developer and user workflows.",
+    summary:
+      "Exploring AI-assisted development, LLM integrations, and tools that help users work with job descriptions and resumes.",
     items: [
       {
-        name: "LLM Tooling",
-        usage: "Structured prompting, tool-calling workflows, and automated data extraction.",
-        project: "R&D / Experiments",
+        name: "Resume & JD Analysis",
+        usage: "ATS score checking and keyword gap comparison between resumes and job descriptions.",
+        project: "Skye Careers",
+        projectSlug: "skye-careers",
       },
       {
-        name: "RAG Pipelines",
-        usage: "Retrieval-augmented generation architectures for grounded Q&A over docs.",
-        project: "R&D / Experiments",
+        name: "LLM Integrations",
+        usage: "Experimenting with structured prompting and tool-calling workflows for product features.",
+        project: "Experiments",
       },
       {
-        name: "AI-Integrated Apps",
-        usage: "Embedding intelligent search, summarization, and workflow assistants into web apps.",
+        name: "RAG Exploration",
+        usage: "Prototyping retrieval-augmented Q&A workflows over structured docs.",
         project: "Experiments",
       },
       {
         name: "AI-Assisted Development",
-        usage: "Accelerating prototyping, test generation, and codebase refactoring.",
+        usage: "Accelerating prototyping, test authoring, and codebase refactoring.",
         project: "Daily Engineering",
       },
     ],
@@ -238,7 +248,7 @@ export const toolkitGroups = [
   },
   {
     title: "Backend & APIs",
-    tools: ["Node.js", "Express.js", "REST APIs", "JWT", "Socket.io", "Razorpay"],
+    tools: ["Node.js", "Express.js", "REST APIs", "Web Scraping", "Razorpay"],
   },
   {
     title: "Databases",
@@ -246,10 +256,10 @@ export const toolkitGroups = [
   },
   {
     title: "CMS, Testing & Ops",
-    tools: ["Sanity CMS", "Git/GitHub", "GitHub Actions", "Docker", "AWS", "Jest", "Postman", "Figma"],
+    tools: ["Sanity CMS", "Server Hosting", "Git/GitHub", "Docker", "AWS", "Jest", "Postman", "Figma"],
   },
   {
     title: "AI & Emerging Tech",
-    tools: ["LLM Tooling", "RAG Pipelines", "AI-Integrated Applications", "AI-Assisted Development"],
+    tools: ["Resume/JD Analysis", "LLM Integrations", "RAG Exploration", "AI-Assisted Development"],
   },
 ];

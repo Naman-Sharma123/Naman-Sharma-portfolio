@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function CursorDot() {
+  const pathname = usePathname();
   const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [hoveringInteractive, setHoveringInteractive] = useState(false);
-  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
+  const [hoverState, setHoverState] = useState<{
+    pathname: string;
+    interactive: boolean;
+    label: string | null;
+  }>({ pathname, interactive: false, label: null });
   const [visible, setVisible] = useState(false);
   const [enabled, setEnabled] = useState(false);
+
+  const cursorLabel = hoverState.pathname === pathname ? hoverState.label : null;
+  const hoveringInteractive =
+    hoverState.pathname === pathname ? hoverState.interactive : false;
 
   useEffect(() => {
     const mqPointer = window.matchMedia("(pointer: fine)");
@@ -36,11 +45,10 @@ export default function CursorDot() {
 
       const labelHost = target.closest("[data-cursor-label]") as HTMLElement | null;
       const label = labelHost?.getAttribute("data-cursor-label") ?? null;
-      setCursorLabel(label);
-
-      setHoveringInteractive(
-        Boolean(target.closest("a, button, [role='button'], [data-cursor-hover]"))
+      const interactive = Boolean(
+        target.closest("a, button, [role='button'], [data-cursor-hover]")
       );
+      setHoverState({ pathname, interactive, label });
     };
 
     const leave = () => setVisible(false);
@@ -54,7 +62,7 @@ export default function CursorDot() {
       window.removeEventListener("mouseover", over);
       document.removeEventListener("mouseleave", leave);
     };
-  }, [enabled]);
+  }, [enabled, pathname]);
 
   if (!enabled) return null;
 

@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, CornerDownLeft, X } from "lucide-react";
-import ClayRobot from "./ClayRobot";
 import Container from "./Container";
 import { site } from "@/data/site";
+
+const ClayRobot = dynamic(() => import("./ClayRobot"), {
+  ssr: false,
+  loading: () => null,
+});
 
 type BuddyReply = {
   title: string;
@@ -36,7 +41,7 @@ function answerBuddyQuery(raw: string): BuddyReply {
     return {
       title: "Acolyte Living · Software Developer",
       answer:
-        "Full-time Software Developer (following May–Nov 2026 internship). Revamped the platform across 20,000+ property records, shipped 8+ client projects, built 10+ scrapers, and engineered a 20,000 emails/min AMP pipeline.",
+        "Software Developer at Acolyte Living (Nov 2026–Present, following May–Nov 2026 internship). Integrated dynamic data for 20,000+ properties, built 10+ production scrapers, and shipped 8+ client projects.",
       ctaLabel: "See Experience",
       ctaHref: "#experience",
     };
@@ -53,7 +58,7 @@ function answerBuddyQuery(raw: string): BuddyReply {
     return {
       title: "Selected Engineering Work",
       answer:
-        "Highlights include HIM World (1,000+ launch registrations in 24h, 360° draggable mannequins, Razorpay), Skye Careers (~20,000 jobs indexed in PostgreSQL), and Algorithm Visualizer.",
+        "Skye Careers (nearly 20,000 jobs collected, Resume Studio with LaTeX editor, ATS score checker, swipe-to-apply, and tracker), Acolyte Living (20,000+ properties, 10+ scrapers), and HIM World (1,000+ launch sign-ups).",
       ctaLabel: "Explore Projects",
       ctaHref: "#work",
     };
@@ -73,7 +78,7 @@ function answerBuddyQuery(raw: string): BuddyReply {
     return {
       title: "Core Stack & Capabilities",
       answer:
-        "Next.js, React, TypeScript, Tailwind CSS, GSAP, Three.js on the frontend; Node.js, Express, REST APIs, PostgreSQL, MySQL, Prisma, Sanity CMS, Docker, AWS, and LLM/RAG tooling on the backend.",
+        "Next.js, React, TypeScript, Node.js, PostgreSQL, MySQL, Sanity CMS, and web scraping pipelines—plus Resume & JD analysis tools in Skye Careers and AI-assisted development.",
       ctaLabel: "View Capabilities",
       ctaHref: "#capabilities",
     };
@@ -249,20 +254,15 @@ export default function Hero() {
       <Container className="pointer-events-none relative z-30 flex h-full flex-col justify-end pb-6 pt-24 sm:pb-8 lg:pb-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           {/* Bottom-Left Developer Spec Block (Desktop) */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden font-mono text-[11px] uppercase leading-[1.7] tracking-[0.14em] text-[#2B3038]/85 md:block"
-          >
-            <p className="font-medium text-[#111317]">{site.role}</p>
-            <p>Next.js · TypeScript · React · Node</p>
-            <p>8+ Client Projects</p>
-            <p>{site.location}</p>
-            <p className="mt-3 text-[10.5px] text-[#2B3038]/60">
-              Click the robot to hop · Scroll for impact
+          <div className="hidden max-w-[330px] font-mono text-[11px] uppercase leading-[1.65] tracking-[0.13em] text-[#2B3038]/85 md:block">
+            <p className="font-semibold text-[#111317]">{site.role}</p>
+            <p className="mt-1 normal-case tracking-normal font-sans text-[13.5px] leading-[1.45] text-[#2B3038]/85">
+              {site.heroSupporting}
             </p>
-          </motion.div>
+            <p className="mt-2.5 text-[10.5px] text-[#2B3038]/60">
+              {site.location} · Click robot to hop
+            </p>
+          </div>
 
           {/* Bottom-Right Interactive Buddy Prompt */}
           <motion.div

@@ -20,7 +20,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
+
+  const closeMenu = () => setOpenForPath(null);
+  const toggleMenu = () =>
+    setOpenForPath((prev) => (prev === pathname ? null : pathname));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -70,7 +75,7 @@ export default function Navbar() {
               {/* Centered dark pill name badge */}
               <Link
                 href="/"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 className="rounded-md bg-[#111317] px-3.5 py-1.5 font-display text-[12px] font-bold uppercase tracking-[0.1em] text-white shadow-[0_6px_20px_rgba(17,19,23,0.18)] transition-transform hover:scale-[1.02] md:absolute md:left-1/2 md:-translate-x-1/2"
               >
                 {site.name}
@@ -99,7 +104,7 @@ export default function Navbar() {
             <>
               <Link
                 href="/"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 className="flex items-baseline gap-2.5 font-display text-[18px] font-medium tracking-tight text-charcoal"
               >
                 <span>{site.name}</span>
@@ -134,7 +139,7 @@ export default function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
             className="-mr-2 flex min-h-11 min-w-11 items-center justify-center text-charcoal md:hidden"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -157,7 +162,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                     className="flex items-center justify-between border-b border-border py-4 font-display text-2xl font-normal text-charcoal"
                   >
                     <span>{link.label}</span>
@@ -169,7 +174,7 @@ export default function Navbar() {
               <div className="space-y-3 pt-6">
                 <Link
                   href="/#contact"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="flex w-full items-center justify-center gap-2 bg-cobalt py-3.5 text-base font-medium text-white"
                 >
                   Get in touch

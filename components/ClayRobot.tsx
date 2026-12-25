@@ -1249,7 +1249,16 @@ export default function ClayRobot({
 
         function loop(now: number) {
             if (disposed) return
+            // Defer WebGL2 context creation and shader compilation by one frame so route
+        // transitions and first paint never block synchronously.
+        raf = requestAnimationFrame(() => {
+            if (disposed) return
+            if (!init()) {
+                setFailed(true)
+                return
+            }
             raf = requestAnimationFrame(loop)
+        })
             const tickGap = lastTick ? now - lastTick : 16.7
             lastTick = now
             if (!onScreen || !pageVisible) {
@@ -1419,11 +1428,6 @@ export default function ClayRobot({
             wasBusy = true
         }
 
-        if (!init()) {
-            setFailed(true)
-            return
-        }
-
         const ro =
             typeof ResizeObserver !== "undefined"
                 ? new ResizeObserver((entries) => {
@@ -1532,7 +1536,16 @@ export default function ClayRobot({
         canvas.addEventListener("webglcontextlost", onLost)
         canvas.addEventListener("webglcontextrestored", onRestored)
 
-        raf = requestAnimationFrame(loop)
+        // Defer WebGL2 context creation and shader compilation by one frame so route
+        // transitions and first paint never block synchronously.
+        raf = requestAnimationFrame(() => {
+            if (disposed) return
+            if (!init()) {
+                setFailed(true)
+                return
+            }
+            raf = requestAnimationFrame(loop)
+        })
 
         return () => {
             disposed = true
