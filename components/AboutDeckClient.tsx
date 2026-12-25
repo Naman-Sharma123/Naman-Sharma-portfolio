@@ -295,7 +295,7 @@ export default function AboutDeckClient() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/naman-chibi.png"
+                src="/naman-chibi.webp"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
@@ -447,7 +447,7 @@ export default function AboutDeckClient() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/naman-chibi.png"
+              src="/naman-chibi.webp"
               alt=""
               aria-hidden="true"
               draggable={false}

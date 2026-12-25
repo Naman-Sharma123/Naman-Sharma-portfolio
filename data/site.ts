@@ -2,7 +2,7 @@ export const HIM_REGISTRATIONS = "1,000+";
 
 export const projectUrls = {
   him: "https://thehim.in/",
-  acolyte: "https://dev.acolyteliving.com/",
+  acolyte: "https://acolyteliving.com/",
   skye: "https://career-puce-one.vercel.app/",
   skyeGithub: "https://github.com/Naman-Sharma123/skye_careers",
 };

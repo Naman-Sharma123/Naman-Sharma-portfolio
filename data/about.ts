@@ -32,10 +32,3 @@ export const qualifications: {
     { exam: "Full Stack Web Development", board: "Udemy", year: "", score: "" },
     { exam: "Database Management System", board: "NPTEL", year: "", score: "" },
   ];
-
-export const aboutSections = [
-  { id: "story", label: "About" },
-  { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-] as const;

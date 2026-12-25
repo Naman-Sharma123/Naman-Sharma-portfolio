@@ -78,9 +78,9 @@ export const projects: Project[] = [
     githubUrl: projectUrls.skyeGithub,
     result: "~20,000 jobs collected in dev run",
     images: [
-      "/projects/Skye/skye-homepage.png",
-      "/projects/Skye/skye-jobs.png",
-      "/projects/Skye/skye-internships.png",
+      "/projects/Skye/skye-homepage.webp",
+      "/projects/Skye/skye-jobs.webp",
+      "/projects/Skye/skye-internships.webp",
     ],
     previewMeta: {
       domain: "career-puce-one.vercel.app",
@@ -147,12 +147,12 @@ export const projects: Project[] = [
     liveUrl: projectUrls.acolyte,
     result: "20,000+ properties · 10+ scrapers",
     images: [
-      "/projects/Acolyte/acolyte-homepage.png",
-      "/projects/Acolyte/acolyte-listings.png",
-      "/projects/Acolyte/acolyte-property.png",
+      "/projects/Acolyte/acolyte-homepage.webp",
+      "/projects/Acolyte/acolyte-listings.webp",
+      "/projects/Acolyte/acolyte-property.webp",
     ],
     previewMeta: {
-      domain: "dev.acolyteliving.com",
+      domain: "https://acolyteliving.com/",
       architectureNodes: [
         "20,000+ Property Listings",
         "10+ Production Scrapers",
@@ -275,9 +275,9 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Naman-Sharma123/Algorithm_Visualizer",
     result: "7 classic algorithms visualized live",
     images: [
-      "/projects/Algo/algo-homepage.png",
-      "/projects/Algo/algo-sorting.png",
-      "/projects/Algo/algo-searching.png",
+      "/projects/Algo/algo-homepage.webp",
+      "/projects/Algo/algo-sorting.webp",
+      "/projects/Algo/algo-searching.webp",
     ],
     caseStudy: {
       problem: [
